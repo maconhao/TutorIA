@@ -621,14 +621,26 @@
     const items = visibleDoubts
       .map(
         (d) => `
-        <article class="reader-card" style="margin-bottom:1.1rem;">
-          <div style="display:flex;justify-content:flex-end;margin-bottom:0.6rem;">
-            <button type="button" class="secondary-btn" data-delete-doubt="${d.id}" style="padding:0.32rem 0.7rem;font-size:0.8rem;color:var(--danger);border-color:var(--danger-bg);">
-              Excluir dúvida
-            </button>
+        <details class="reader-card" style="margin-bottom:0.9rem;padding:1rem 1.1rem;">
+          <summary style="list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:0.45rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+              <span class="badge badge-accent">${d.module || "Geral"}</span>
+              ${d.date ? `<span class="badge badge-muted">${d.date}</span>` : ""}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+              <strong style="font-size:1rem;line-height:1.4;color:var(--text);">${d.question || d.title || d.id}</strong>
+              <span style="color:var(--accent);font-size:0.85rem;flex-shrink:0;">▾</span>
+            </div>
+          </summary>
+          <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);">
+            <div class="prose">${d.html}</div>
+            <div style="display:flex;justify-content:flex-end;margin-top:1rem;">
+              <button type="button" class="secondary-btn" data-delete-doubt="${d.id}" style="padding:0.38rem 0.8rem;font-size:0.82rem;color:var(--danger);border-color:var(--danger-bg);">
+                Excluir dúvida
+              </button>
+            </div>
           </div>
-          <div class="prose">${d.html}</div>
-        </article>
+        </details>
       `
       )
       .join("");

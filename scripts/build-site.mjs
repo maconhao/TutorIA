@@ -262,9 +262,23 @@ function build() {
       .sort()
       .reverse();
     for (const file of files) {
-      const md = fs.readFileSync(path.join(duvidasDir, file), "utf8");
+      const md = fs.readFileSync(path.join(duvidasDir, file), "utf8").replace(/\r\n/g, "\n");
+      const titleMatch = md.match(/^#\s+(.+)$/m);
+      const dateMatch = md.match(/\*\*Data:\*\*\s*(.+)/i);
+      const modMatch = md.match(/\*\*M[óo]dulo Relacionado:\*\*\s*(.+)/i);
+      const qMatch = md.match(/##\s+Pergunta\s*\n+([\s\S]*?)(?=\n##\s+|\n*$)/i);
+
+      const title = titleMatch ? titleMatch[1].trim() : file.replace(/\.md$/, "");
+      const date = dateMatch ? dateMatch[1].trim() : "";
+      const moduleName = modMatch ? modMatch[1].trim() : "Geral";
+      const question = qMatch ? qMatch[1].trim().replace(/\n+/g, " ") : title;
+
       doubts.push({
         id: file.replace(/\.md$/, ""),
+        title,
+        date,
+        module: moduleName,
+        question,
         html: markdownToHtml(md)
       });
     }
