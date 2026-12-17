@@ -313,9 +313,9 @@ function build() {
 
   const manifest = {
     id: "./",
-    name: "Centro de Aprendizado de IA",
-    short_name: "AprendeAI",
-    description: "Livro didático de IA, glossário bilíngue PT/EN, caderno de dúvidas e provas dos módulos.",
+    name: "TutorIA",
+    short_name: "TutorIA",
+    description: "TutorIA — Livro didático de IA, glossário bilíngue PT/EN, caderno de dúvidas, Tutor IA e provas.",
     start_url: "./index.html",
     scope: "./",
     display: "standalone",
@@ -324,19 +324,19 @@ function build() {
     theme_color: "#0b1120",
     icons: [
       {
-        src: "./icons/icon-192.png?v=2",
+        src: "./icons/icon-192.png?v=3",
         sizes: "192x192",
         type: "image/png",
         purpose: "any"
       },
       {
-        src: "./icons/icon-512.png?v=2",
+        src: "./icons/icon-512.png?v=3",
         sizes: "512x512",
         type: "image/png",
         purpose: "any"
       },
       {
-        src: "./icons/icon-512.png?v=2",
+        src: "./icons/icon-512.png?v=3",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable"
@@ -345,17 +345,17 @@ function build() {
   };
   fs.writeFileSync(path.join(docsDir, "manifest.json"), JSON.stringify(manifest, null, 2), "utf8");
 
-  const cacheVersion = `aprendeai-${buildId}`;
+  const cacheVersion = `tutoria-${buildId}`;
   const swCode = `const CACHE_NAME = "${cacheVersion}";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=2",
+  "./manifest.json?v=3",
   "./assets/style.css?v=${buildId}",
   "./assets/app.js?v=${buildId}",
   "./assets/course-data.js?v=${buildId}",
-  "./icons/icon-192.png?v=2",
-  "./icons/icon-512.png?v=2"
+  "./icons/icon-192.png?v=3",
+  "./icons/icon-512.png?v=3"
 ];
 
 self.addEventListener("install", (event) => {

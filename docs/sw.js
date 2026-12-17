@@ -1,13 +1,13 @@
-const CACHE_NAME = "aprendeai-mxrypdqx";
+const CACHE_NAME = "tutoria-mxs2wwgu";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=2",
-  "./assets/style.css?v=mxrypdqx",
-  "./assets/app.js?v=mxrypdqx",
-  "./assets/course-data.js?v=mxrypdqx",
-  "./icons/icon-192.png?v=2",
-  "./icons/icon-512.png?v=2"
+  "./manifest.json?v=3",
+  "./assets/style.css?v=mxs2wwgu",
+  "./assets/app.js?v=mxs2wwgu",
+  "./assets/course-data.js?v=mxs2wwgu",
+  "./icons/icon-192.png?v=3",
+  "./icons/icon-512.png?v=3"
 ];
 
 self.addEventListener("install", (event) => {

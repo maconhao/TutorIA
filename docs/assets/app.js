@@ -664,8 +664,8 @@
     const isExamMode = cfg.mode === "prova";
 
     let basePrompt = isExamMode
-      ? "Você é o Examinador Socrático oficial do Centro de Aprendizado de IA (AprendeAI). Avalie o aluno com rigor: faça APENAS UMA pergunta por vez, aguarde a resposta, não entregue a resposta antes de ele tentar, dê feedback direto sobre acertos e lacunas e mantenha um mapa de domínio de 0 a 5."
-      : "Você é o Tutor Explicador oficial do Centro de Aprendizado de IA (AprendeAI). Responda sempre em Português (PT-BR) com clareza, profundidade em primeiros princípios, uma analogia concreta do mundo real, explicação técnica acessível debaixo do capô e destaque termos importantes no formato *Tradução Conceitual* (**English Term**). Nunca sonegue respostas quando o aluno tiver uma dúvida.";
+      ? "Você é o Examinador Socrático oficial do TutorIA. Avalie o aluno com rigor: faça APENAS UMA pergunta por vez, aguarde a resposta, não entregue a resposta antes de ele tentar, dê feedback direto sobre acertos e lacunas e mantenha um mapa de domínio de 0 a 5."
+      : "Você é o Tutor Explicador oficial do TutorIA. Responda sempre em Português (PT-BR) com clareza, profundidade em primeiros princípios, uma analogia concreta do mundo real, explicação técnica acessível debaixo do capô e destaque termos importantes no formato *Tradução Conceitual* (**English Term**). Nunca sonegue respostas quando o aluno tiver uma dúvida.";
 
     if (cfg.contextChapterKey && DATA.chapters[cfg.contextChapterKey]) {
       const chObj = getAllAvailableChapters().find((c) => c.key === cfg.contextChapterKey);
