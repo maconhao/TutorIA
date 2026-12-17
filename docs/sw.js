@@ -1,4 +1,4 @@
-const CACHE_NAME = "aprendeai-v1797531221125";
+const CACHE_NAME = "aprendeai-v1797531614383";
 const CORE_ASSETS = [
   "./",
   "./index.html",
