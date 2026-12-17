@@ -8,6 +8,14 @@
       "source": "GarethManning/education-agent-skills",
       "sourceType": "github"
     },
+    "create-readme": {
+      "commit": "66ba5f9707b703ba5e699f5361e29ec86040b580",
+      "computedHash": "59e7a20cc6e183f31c0161a619b66f96d05656378c1cef886522b6845d33c953",
+      "installMode": "copy",
+      "skillPath": "skills/create-readme/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
     "developer-tutorial": {
       "commit": "2b1c9c90204bf3feafff44060962861984aa8a9a",
       "computedHash": "9e541cfe3526cb6c5f151b995b98d51fc6c8bf693cd6e47c5ad032ab2d331ba9",
@@ -46,6 +54,14 @@
       "installMode": "copy",
       "skillPath": "skills/ai-learning-science/intelligent-tutoring-dialogue-designer/SKILL.md",
       "source": "GarethManning/education-agent-skills",
+      "sourceType": "github"
+    },
+    "readme-optimization": {
+      "commit": "2b1c9c90204bf3feafff44060962861984aa8a9a",
+      "computedHash": "ec3e32814dc730884e1888d471dd663dbe35791963f16b04390530fd4f6e30db",
+      "installMode": "copy",
+      "skillPath": "skills/readme-optimization/SKILL.md",
+      "source": "samber/developer-relations-skills",
       "sourceType": "github"
     },
     "socratic-tutor": {
