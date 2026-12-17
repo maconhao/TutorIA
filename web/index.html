@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Centro de Aprendizado de IA — Livro, Glossário & Provas</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Navegação Principal">
+      <div class="brand">
+        <div class="brand-badge">IA</div>
+        <div>
+          <div class="brand-title">Centro de IA</div>
+          <div class="brand-sub">Livro Didático & Provas</div>
+        </div>
+      </div>
+
+      <div class="progress-card" id="sidebar-progress"></div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-tab="trilha">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Trilha & Livro</span>
+        </button>
+        <button class="nav-btn" data-tab="provas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Provas dos Módulos</span>
+        </button>
+        <button class="nav-btn" data-tab="glossario">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Glossário PT ↔ EN</span>
+        </button>
+        <button class="nav-btn" data-tab="duvidas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Caderno de Dúvidas</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="control-label">Tema de Leitura</div>
+        <div class="segmented" id="theme-Controls-desktop">
+          <button type="button" data-set-theme="dark">Escuro</button>
+          <button type="button" data-set-theme="light">Claro</button>
+          <button type="button" data-set-theme="sepia">Sépia</button>
+        </div>
+        <div class="control-label" style="margin-top:0.75rem;">Tamanho da Fonte</div>
+        <div class="segmented" id="font-controls-desktop">
+          <button type="button" data-set-font="sm">A-</button>
+          <button type="button" data-set-font="md">A</button>
+          <button type="button" data-set-font="lg">A+</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Top Bar (especially handy on mobile) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="back-btn hidden" id="mobile-back-btn" type="button" aria-label="Voltar">
+            ← Trilha
+          </button>
+          <span class="topbar-title" id="topbar-title">Centro de Aprendizado de IA</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-pill" id="cycle-font-btn" type="button" title="Alternar tamanho da letra">Aa</button>
+          <button class="icon-pill" id="cycle-theme-btn" type="button" title="Alternar tema de leitura">Tema</button>
+        </div>
+      </header>
+
+      <div class="reading-progress-track hidden" id="reading-progress-track">
+        <div class="reading-progress-bar" id="reading-progress-bar"></div>
+      </div>
+
+      <main class="content-container" id="app-root"></main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="Menu Inferior Mobile">
+      <button class="bnav-btn active" data-tab="trilha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Livro</span>
+      </button>
+      <button class="bnav-btn" data-tab="provas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Provas</span>
+      </button>
+      <button class="bnav-btn" data-tab="glossario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>PT ↔ EN</span>
+      </button>
+      <button class="bnav-btn" data-tab="duvidas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Dúvidas</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="./assets/course-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

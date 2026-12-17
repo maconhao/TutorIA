@@ -1,0 +1,189 @@
+[
+  {
+    "id": "artificial-intelligence",
+    "en": "Artificial Intelligence (AI)",
+    "pt": "Inteligência Artificial (IA)",
+    "pronunciation": "ar-ti-fí-xol in-té-li-djenss / êi-ái",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Campo amplo da ciência da computação dedicado a criar sistemas capazes de realizar tarefas que antes exigiam inteligência humana.",
+    "detail": "É o 'guarda-chuva maior'. Inclui desde sistemas antigos baseados em regras fixas (como o xadrez dos anos 90) até os modernos modelos generativos. Em documentações e produtos internacionais, a sigla AI aparece em praticamente todos os nomes de ferramentas e SDKs.",
+    "example": "Um filtro antigo de corretor ortográfico por regras e um gerador moderno de roteiros de vídeo são ambos sistemas de AI, embora usem tecnologias internas completamente diferentes."
+  },
+  {
+    "id": "machine-learning",
+    "en": "Machine Learning (ML)",
+    "pt": "Aprendizado de Máquina",
+    "pronunciation": "ma-xín lâr-nin",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Subárea da IA em que o computador aprende padrões estatísticos a partir de dados, em vez de seguir regras escritas manualmente por um programador.",
+    "detail": "No mercado de tecnologia, ninguém diz 'AM' (Aprendizado de Máquina); usa-se sempre 'ML' ou 'Machine Learning'. Sempre que um sistema melhora sua capacidade de prever ou classificar algo analisando milhares de exemplos históricos, estamos falando de ML.",
+    "example": "O algoritmo de recomendação do YouTube usa Machine Learning para aprender quais temas e durações de vídeo retêm mais cada perfil de espectador."
+  },
+  {
+    "id": "deep-learning",
+    "en": "Deep Learning (DL)",
+    "pt": "Aprendizado Profundo",
+    "pronunciation": "díp lâr-nin",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Ramo especializado do Machine Learning que utiliza Redes Neurais Artificiais com muitas camadas empilhadas para aprender padrões ultra-complexos.",
+    "detail": "A palavra 'Deep' (profundo) não significa 'filosoficamente profundo', e sim 'muitas camadas matemáticas empilhadas'. É a tecnologia que destravou o reconhecimento de voz, visão computacional moderna e todos os LLMs atuais.",
+    "example": "Transcrever automaticamente um podcast com ruído de fundo ou gerar imagens fotorrealistas exige Deep Learning."
+  },
+  {
+    "id": "neural-network",
+    "en": "Neural Network (NN)",
+    "pt": "Rede Neural Artificial",
+    "pronunciation": "níu-rol nét-uôrk",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Estrutura matemática inspirada vagamente nos neurônios biológicos, formada por camadas de nós conectados que transformam entradas numéricas em saídas.",
+    "detail": "Cada conexão entre nós possui um número ajustável chamado Weight (peso). Sozinho, um 'neurônio' faz uma conta simples; milhões ou bilhões deles em camadas conseguem representar gramática, estilo literário, luz/sombra e raciocínio lógico.",
+    "example": "Todo modelo como Gemini, Claude ou GPT é, em sua essência física, uma imensa Neural Network salva como bilhões de números em arquivos."
+  },
+  {
+    "id": "training-data",
+    "en": "Training Data / Dataset",
+    "pt": "Dados de Treinamento / Conjunto de Dados",
+    "pronunciation": "trêi-nin dêi-ta / dêi-ta-sét",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "O acervo de exemplos (textos, códigos, imagens, áudios) usado para ensinar um modelo de Machine Learning durante a fase de treinamento.",
+    "detail": "A qualidade e diversidade do Dataset determinam o teto de inteligência do modelo — princípio famoso em inglês: 'Garbage In, Garbage Out' (entra lixo, sai lixo).",
+    "example": "Se o Dataset de um modelo tiver muito conteúdo em inglês e pouco em português regional, ele entenderá gírias americanas melhor que expressões locais."
+  },
+  {
+    "id": "weights-and-biases",
+    "en": "Weights & Biases",
+    "pt": "Pesos e Vieses (Parâmetros Internos)",
+    "pronunciation": "uêits end bái-a-ses",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Os 'botões de volume' numéricos internos de uma rede neural que são ajustados durante o treinamento para capturar o conhecimento aprendido.",
+    "detail": "Um Weight (peso) define a força da conexão entre dois sinais; o Bias (viés matemático, não confundir com preconceito social, embora a mesma palavra inglesa seja usada para ambos!) define o ponto de partida/limiar de ativação. Quando dizemos que um modelo tem '70 bilhões de parâmetros' (70B Parameters), estamos contando seus Weights e Biases!",
+    "example": "Baixar um modelo aberto no seu computador nada mais é do que baixar um arquivo grande contendo os bilhões de Weights já calibrados."
+  },
+  {
+    "id": "parameters",
+    "en": "Parameters",
+    "pt": "Parâmetros do Modelo",
+    "pronunciation": "pa-rá-me-ters",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Quantidade total de valores ajustáveis (pesos e vieses) dentro de uma rede neural que armazenam o que o modelo aprendeu.",
+    "detail": "Em nomes de modelos como 'Llama 3 8B' ou 'Gemma 27B', o 'B' significa Billions of Parameters (bilhões de parâmetros). Em geral, mais parâmetros permitem guardar nuances mais sutis, mas exigem mais memória (VRAM) e custam mais caro para rodar.",
+    "example": "Um modelo compacto de 8B Parameters é ótimo e rápido para classificar comentários, enquanto um modelo gigante brilha em roteiros complexos e raciocínio profundo."
+  },
+  {
+    "id": "training",
+    "en": "Training",
+    "pt": "Treinamento do Modelo",
+    "pronunciation": "trêi-nin",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Fase pesada e cara em que a rede neural processa bilhões de exemplos, erra, mede o erro e ajusta seus pesos repetidamente até aprender.",
+    "detail": "Durante o Training, o modelo está 'estudando para a prova'. Exige milhares de placas de vídeo (GPUs/TPUs) rodando por semanas ou meses. Depois que termina, os pesos são congelados.",
+    "example": "Quando você conversa com um LLM no dia a dia, ele NÃO está em fase de Training — ele não altera os próprios pesos com a sua conversa naquele instante."
+  },
+  {
+    "id": "inference",
+    "en": "Inference",
+    "pt": "Inferência (Execução / Uso do Modelo)",
+    "pronunciation": "ín-fe-rênss",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "O ato de usar um modelo já treinado para processar uma nova entrada e gerar uma previsão ou resposta.",
+    "detail": "Termo importantíssimo no mercado! Em português leigo diríamos 'rodar o modelo' ou 'pedir uma resposta', mas em APIs, faturas de nuvem e artigos técnicos chama-se SEMPRE Inference (ex.: Inference Cost, Inference Speed, Inference API).",
+    "example": "Toda vez que você envia um prompt pedindo 5 títulos de vídeo e a IA responde em 2 segundos, aconteceu uma operação de Inference."
+  },
+  {
+    "id": "loss-function",
+    "en": "Loss Function",
+    "pt": "Função de Perda (Medidor de Erro)",
+    "pronunciation": "lóss fânk-xon",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Fórmula matemática usada no treinamento para medir o quão longe o chute da rede neural passou da resposta correta.",
+    "detail": "Se a Loss (perda/erro) é alta, o modelo chutou muito mal; o objetivo de todo treinamento de IA é diminuir essa Loss aos poucos usando um algoritmo de ajuste chamado Backpropagation (retropropagação do erro).",
+    "example": "Na frase 'O café está muito ___', se o texto real dizia 'quente' e o modelo em treinamento chutou 'azul', a Loss Function gera uma penalidade alta para corrigir os pesos."
+  },
+  {
+    "id": "overfitting",
+    "en": "Overfitting",
+    "pt": "Sobreajuste (Decorar em vez de Aprender)",
+    "pronunciation": "ôu-ver-fí-tin",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Defeito de aprendizado em que o modelo decora os exemplos exatos do treinamento, mas falha miseravelmente diante de situações novas.",
+    "detail": "É igual ao aluno que decora as respostas do simulado sem entender a matéria: tira 10 no simulado repetido, mas zera na prova com números diferentes. O objetivo real do ML é a Generalization (generalização).",
+    "example": "Se você fizer um ajuste fino com apenas 10 textos seus mal variados, o modelo sofre Overfitting e passa a repetir exatamente as mesmas frases em todo post."
+  },
+  {
+    "id": "discriminative-ai",
+    "en": "Discriminative / Predictive AI",
+    "pt": "IA Discriminativa / Preditiva",
+    "pronunciation": "dis-crí-mi-na-tiv êi-ái",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Modelos projetados para classificar dados existentes, detectar padrões ou prever um número/categoria (eles julgam, não criam obras novas).",
+    "detail": "Responde perguntas como: 'Isto é spam ou não?', 'Qual a chance deste cliente cancelar?', 'Qual o sentimento deste comentário?'. Continua sendo a base de grande parte das análises de dados nas empresas.",
+    "example": "Um detector que analisa 1.000 comentários do seu canal e classifica cada um como 'Elogio', 'Dúvida Técnica' ou 'Spam' é IA Discriminativa."
+  },
+  {
+    "id": "generative-ai",
+    "en": "Generative AI (GenAI)",
+    "pt": "IA Generativa",
+    "pronunciation": "dje-ne-rêi-tiv êi-ái / djên-êi-ái",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Modelos capazes de criar conteúdos novos e inéditos (texto, código, imagem, áudio, vídeo) que seguem os padrões aprendidos no treinamento.",
+    "detail": "Em vez de apenas escolher um rótulo ('A' ou 'B'), a GenAI modela a distribuição de probabilidade dos dados para sintetizar algo novo passo a passo.",
+    "example": "Escrever o rascunho de uma newsletter, sintetizar uma locução realista ou gerar uma ilustração de capa são tarefas clássicas de GenAI."
+  },
+  {
+    "id": "non-determinism",
+    "en": "Probabilistic / Non-Deterministic",
+    "pt": "Probabilístico / Não-Determinístico",
+    "pronunciation": "nón-de-ter-mi-nís-tik",
+    "module": 1,
+    "category": "Fundamentos",
+    "short": "Característica de sistemas que trabalham por sorteio guiado de probabilidades, podendo gerar saídas diferentes para a mesma entrada.",
+    "detail": "O software tradicional é determinístico (`2 + 2` é sempre `4`). Já a GenAI calcula probabilidades para o próximo pedaço da resposta e faz uma amostragem (Sampling). Por isso o mesmo prompt pode gerar três textos diferentes — ótimo para criatividade, mas exige técnicas específicas quando precisamos de precisão.",
+    "example": "Pedir 'Crie 3 ganchos para um Reels sobre produtividade' duas vezes seguidas trará opções diferentes graças à natureza probabilística da inferência."
+  },
+  {
+    "id": "llm",
+    "en": "Large Language Model (LLM)",
+    "pt": "Grande Modelo de Linguagem",
+    "pronunciation": "él-él-ém",
+    "module": 2,
+    "category": "LLMs (Prévia)",
+    "short": "Rede neural profunda treinada em volumes massivos de texto e código para compreender, raciocinar e gerar linguagem.",
+    "detail": "Veremos a fundo no Módulo 2! A sigla LLM é universal — nunca se usa 'GML' em português no mercado.",
+    "example": "Gemini, Claude, GPT e Llama são famílias de LLMs."
+  },
+  {
+    "id": "cli",
+    "en": "Command-Line Interface (CLI)",
+    "pt": "Interface de Linha de Comando",
+    "pronunciation": "sí-él-ái",
+    "module": 5,
+    "category": "Ferramentas & Dev (Prévia)",
+    "short": "Modo de operar programas digitando comandos de texto no terminal, sem depender de botões e janelas visuais.",
+    "detail": "Veremos passo a passo no Módulo 5. É o ambiente favorito de ferramentas avançadas de IA e automação porque permite encadear tarefas repetitivas em segundos.",
+    "example": "Quando rodamos 'npx skills add' no terminal para instalar habilidades neste projeto, usamos uma ferramenta CLI."
+  },
+  {
+    "id": "api",
+    "en": "Application Programming Interface (API)",
+    "pt": "Interface de Programação de Aplicações",
+    "pronunciation": "êi-pí-ái",
+    "module": 6,
+    "category": "Ferramentas & Dev (Prévia)",
+    "short": "Ponte padronizada que permite que um programa ou site converse diretamente com outro sistema (como um modelo de IA) sem interface humana.",
+    "detail": "Veremos na prática no Módulo 6. É por meio de uma API que aplicativos, automações e plataformas próprias enviam prompts para um LLM e recebem respostas estruturadas.",
+    "example": "No futuro Módulo 6, poderemos conectar esta sua plataforma web diretamente à API de um LLM para ter tutoria dinâmica dentro do site."
+  }
+]

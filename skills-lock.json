@@ -1,0 +1,77 @@
+{
+  "skills": {
+    "cognitive-tutoring-architecture-designer": {
+      "commit": "17b648edd3aeab085f3cae80c5c0d769b71cf7c1",
+      "computedHash": "7c2912a3175e17b7f47ad1e9d8fef788bd8509095aef1cdd29f4427df668bc48",
+      "installMode": "copy",
+      "skillPath": "skills/ai-learning-science/cognitive-tutoring-architecture-designer/SKILL.md",
+      "source": "GarethManning/education-agent-skills",
+      "sourceType": "github"
+    },
+    "developer-tutorial": {
+      "commit": "2b1c9c90204bf3feafff44060962861984aa8a9a",
+      "computedHash": "9e541cfe3526cb6c5f151b995b98d51fc6c8bf693cd6e47c5ad032ab2d331ba9",
+      "installMode": "copy",
+      "skillPath": "skills/developer-tutorial/SKILL.md",
+      "source": "samber/developer-relations-skills",
+      "sourceType": "github"
+    },
+    "explainer": {
+      "commit": "752da7c687e767c3efd8ea79f63c5f4f3d76e7b5",
+      "computedHash": "70db5605cf1a1b0272d41368157248cb945d1395f6fe369c9f745adef51e53a2",
+      "installMode": "copy",
+      "skillPath": "skills/explainer/SKILL.md",
+      "source": "mizchi/explainer",
+      "sourceType": "github"
+    },
+    "explainer-book": {
+      "commit": "752da7c687e767c3efd8ea79f63c5f4f3d76e7b5",
+      "computedHash": "dc8f82dd6f46b3f8c28decb5086da8b798a96b1a3c47300e85c98860a132796b",
+      "installMode": "copy",
+      "skillPath": "skills/explainer-book/SKILL.md",
+      "source": "mizchi/explainer",
+      "sourceType": "github"
+    },
+    "first-reader": {
+      "commit": "752da7c687e767c3efd8ea79f63c5f4f3d76e7b5",
+      "computedHash": "d8226dba3c6c3ed1e7633d20be0e071800fb4910acb43f6c61553d8f4149e861",
+      "installMode": "copy",
+      "skillPath": "skills/first-reader/SKILL.md",
+      "source": "mizchi/explainer",
+      "sourceType": "github"
+    },
+    "intelligent-tutoring-dialogue-designer": {
+      "commit": "17b648edd3aeab085f3cae80c5c0d769b71cf7c1",
+      "computedHash": "01470bf9dcce00abd9a12a821f0f511a988c974bb72b8545b3c5407c37e8f832",
+      "installMode": "copy",
+      "skillPath": "skills/ai-learning-science/intelligent-tutoring-dialogue-designer/SKILL.md",
+      "source": "GarethManning/education-agent-skills",
+      "sourceType": "github"
+    },
+    "socratic-tutor": {
+      "commit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+      "computedHash": "a472e23a8edf96c9a28b6e4ddb07ccab849a223231b05068dd9d276991776fc4",
+      "installMode": "copy",
+      "skillPath": "socratic-tutor/SKILL.md",
+      "source": "janestreet/agent_skills",
+      "sourceType": "github"
+    },
+    "tutor": {
+      "commit": "397110c9fefbc6bd5444277686600aec28063c05",
+      "computedHash": "62025318e57c8037de000bf18f70829b2746340e7f5b9793c4d9a0e788f7f562",
+      "installMode": "copy",
+      "skillPath": "skills/tutor/SKILL.md",
+      "source": "bevibing/tutor-skills",
+      "sourceType": "github"
+    },
+    "tutor-setup": {
+      "commit": "397110c9fefbc6bd5444277686600aec28063c05",
+      "computedHash": "0fa6324164a4134a92e16629569c1c4143fa659e22ca1ac7c3fb90eeb409f74d",
+      "installMode": "copy",
+      "skillPath": "skills/tutor-setup/SKILL.md",
+      "source": "bevibing/tutor-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

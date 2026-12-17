@@ -1,0 +1,139 @@
+{
+  "id": "modulo-01",
+  "moduleNumber": 1,
+  "title": "Prova Final — Módulo 1: A Base Sólida da IA",
+  "passingScore": 80,
+  "description": "Avalie seu domínio real sobre a hierarquia da IA, sistemas determinísticos vs. probabilísticos, funcionamento interno das redes neurais (Weights, Biases, Training, Inference, Overfitting) e IA Discriminativa vs. Generativa.",
+  "questions": [
+    {
+      "id": "m1-q1",
+      "subskill": "Hierarquia AI > ML > DL",
+      "question": "Um amigo diz: 'Nosso aplicativo não usa Inteligência Artificial (AI), ele usa apenas Deep Learning (Aprendizado Profundo)'. Por que essa frase está conceitualmente errada?",
+      "options": [
+        "Porque Deep Learning e AI são tecnologias rivais criadas em décadas diferentes e incompatíveis entre si.",
+        "Porque Deep Learning é uma subárea dentro de Machine Learning, que por sua vez está dentro do guarda-chuva maior de Artificial Intelligence (AI).",
+        "Porque Deep Learning serve apenas para gerar imagens, enquanto AI serve apenas para textos e planilhas.",
+        "Porque todo sistema de AI é obrigado a usar Deep Learning desde 1956."
+      ],
+      "correctIndex": 1,
+      "explanation": "Exato! A hierarquia funciona como bonecas russas: todo Deep Learning é um tipo de Machine Learning (baseado em redes neurais de múltiplas camadas), e todo Machine Learning faz parte de Artificial Intelligence (AI)."
+    },
+    {
+      "id": "m1-q2",
+      "subskill": "Determinístico vs. Probabilístico",
+      "question": "Você precisa construir duas funções para seu fluxo de conteúdo: (1) renomear 800 arquivos de vídeo colocando a data de criação no início do nome; e (2) resumir os 3 melhores momentos falados dentro de cada vídeo. Qual é a arquitetura correta?",
+      "options": [
+        "Usar Generative AI (LLM) para as duas tarefas, pois IA moderna sempre supera código tradicional em tudo.",
+        "Usar programação tradicional para as duas tarefas, criando uma lista manual de palavras-chave para achar os melhores momentos.",
+        "Usar código tradicional (determinístico) para renomear os arquivos com precisão zero-erro, e um modelo de IA (probabilístico) para interpretar a fala e resumir os melhores momentos.",
+        "Usar IA Generativa para renomear os arquivos e código tradicional para resumir os vídeos."
+      ],
+      "correctIndex": 2,
+      "explanation": "Perfeito! Renomear arquivos por data tem regra exata e não tolera erros criativos (código tradicional determinístico). Já compreender linguagem natural e julgar relevância narrativa exige Machine Learning / GenAI."
+    },
+    {
+      "id": "m1-q3",
+      "subskill": "Pesos e Parâmetros (Weights & Parameters)",
+      "question": "Quando lemos na documentação técnica que um modelo aberto possui '27B Parameters' (27 bilhões de parâmetros), o que são fisicamente esses parâmetros dentro do arquivo do modelo?",
+      "options": [
+        "27 bilhões de artigos da internet e livros em PDF salvos compactados dentro do arquivo.",
+        "27 bilhões de regras 'SE / ENTÃO' escritas manualmente pelos engenheiros durante o projeto.",
+        "Os números internos ajustáveis da rede neural — principalmente Pesos (Weights) e Vieses matemáticos (Biases) — calibrados durante o treinamento.",
+        "A quantidade máxima de usuários que podem conversar com o modelo ao mesmo tempo."
+      ],
+      "correctIndex": 2,
+      "explanation": "Isso mesmo! Um modelo treinado não guarda uma cópia em texto da internet; ele guarda bilhões de valores numéricos (Weights e Biases) que representam matematicamente os padrões aprendidos."
+    },
+    {
+      "id": "m1-q4",
+      "subskill": "Training vs. Inference",
+      "question": "Qual termo em inglês você encontrará na fatura e na documentação de uma API de IA para descrever o ato diário de enviar um Prompt a um modelo já treinado e receber uma resposta?",
+      "options": [
+        "Backpropagation",
+        "Training",
+        "Overfitting",
+        "Inference"
+      ],
+      "correctIndex": 3,
+      "explanation": "Na mosca! 'Inference' (Inferência) é o termo universal de mercado para a execução/uso de um modelo já treinado com pesos congelados para gerar previsões ou respostas."
+    },
+    {
+      "id": "m1-q5",
+      "subskill": "Training vs. Inference",
+      "question": "Você abre uma conversa com um LLM, explica o estilo do seu canal e ele passa a responder no seu estilo durante aquele chat. No dia seguinte, você abre uma conversa nova do zero e ele não lembra mais do seu estilo. Por que isso ocorre?",
+      "options": [
+        "Porque conversar com o modelo realiza apenas Inference (os Weights continuam congelados); o que o guiava ontem era apenas o histórico temporário daquela conversa.",
+        "Porque o modelo sofreu Overfitting durante a madrugada e apagou os pesos antigos.",
+        "Porque a Loss Function bloqueia estilos pessoais em conversas novas.",
+        "Porque sistemas de Deep Learning são determinísticos e voltam sempre à mesma frase padrão."
+      ],
+      "correctIndex": 0,
+      "explanation": "Excelente! Durante o uso normal (Inference), os pesos permanentes (Weights) da rede neural NÃO são reescritos pelas suas mensagens."
+    },
+    {
+      "id": "m1-q6",
+      "subskill": "Loss Function & Backpropagation",
+      "question": "Durante a fase pesada de Treinamento (Training), qual é o papel da Função de Perda (Loss Function)?",
+      "options": [
+        "Apagar arquivos inúteis do computador do usuário para economizar memória.",
+        "Medir matematicamente o tamanho do erro entre o chute atual da rede neural e a resposta esperada, guiando o ajuste dos pesos.",
+        "Cortar a conexão da API caso o usuário envie mensagens rápido demais.",
+        "Sortear respostas diferentes durante a inferência para deixar o texto mais criativo."
+      ],
+      "correctIndex": 1,
+      "explanation": "Correto! A Loss Function é o 'termômetro do erro': quanto menor a Loss (sem cair em decoreba/overfitting), mais calibrados estão os pesos da rede."
+    },
+    {
+      "id": "m1-q7",
+      "subskill": "Overfitting vs. Generalization",
+      "question": "Um criador tentou personalizar um modelo com apenas 5 roteiros antigos quase idênticos, treinando por horas em cima deles. Depois disso, qualquer tema novo que ele pede — até culinária ou finanças — o modelo responde copiando frases inteiras daqueles 5 roteiros sem fazer sentido. Como o mercado chama esse problema?",
+      "options": [
+        "Generalization (Generalização)",
+        "Inference Caching (Cache de Inferência)",
+        "Overfitting (Sobreajuste)",
+        "Discriminative Classification (Classificação Discriminativa)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Exatamente! Overfitting (Sobreajuste) acontece quando o modelo 'decora' os exemplos exatos de treino em vez de aprender padrões gerais capazes de funcionar em casos novos (Generalization)."
+    },
+    {
+      "id": "m1-q8",
+      "subskill": "Duplo sentido de Bias",
+      "question": "Em textos técnicos de IA em inglês, a palavra 'Bias' aparece com dois significados distintos dependendo do contexto. Quais são eles?",
+      "options": [
+        "(1) Velocidade da placa de vídeo e (2) preço por milhão de palavras.",
+        "(1) O número de ajuste/limiar interno somado no neurônio matemático e (2) uma distorção ou tendência injusta herdada dos dados de treinamento.",
+        "(1) Um tipo de banco de dados e (2) um comando de terminal CLI.",
+        "(1) Código determinístico e (2) geração de vídeo."
+      ],
+      "correctIndex": 1,
+      "explanation": "Muito bem! Em 'Weights & Biases', Bias é o parâmetro numérico de deslocamento do neurônio; já em 'Data Bias / Algorithmic Bias', refere-se a tendências e preconceitos presentes nos dados."
+    },
+    {
+      "id": "m1-q9",
+      "subskill": "Discriminative vs. Generative AI",
+      "question": "Qual das alternativas abaixo descreve um sistema de IA Discriminativa / Preditiva (e NÃO de IA Generativa)?",
+      "options": [
+        "Um modelo que cria uma música instrumental inédita de 2 minutos para fundo de podcast.",
+        "Um modelo que escreve 10 ideias de newsletter a partir de um tópico.",
+        "Um modelo que analisa o áudio e a imagem de 10.000 vídeos enviados por usuários e apenas rotula se cada vídeo 'Viola Diretrizes' ou 'Está Aprovado'.",
+        "Um modelo que transforma um esboço rabiscado no papel em uma fotografia realista."
+      ],
+      "correctIndex": 2,
+      "explanation": "Certeiro! Rotular/classificar entradas existentes em categorias ('Viola' vs. 'Aprovado') sem sintetizar uma obra nova é o papel clássico da Discriminative / Predictive AI."
+    },
+    {
+      "id": "m1-q10",
+      "subskill": "Natureza Probabilística",
+      "question": "Por que enviar exatamente o mesmo Prompt duas vezes para um modelo de Generative AI costuma produzir textos com palavras e estruturas ligeiramente diferentes?",
+      "options": [
+        "Porque o modelo refaz todo o Training de bilhões de dólares entre uma pergunta e outra.",
+        "Porque há um defeito no computador; modelos de IA deveriam ser 100% determinísticos como uma calculadora.",
+        "Porque modelos generativos são probabilísticos: eles calculam probabilidades para as próximas partes da resposta e realizam uma amostragem (sorteio guiado) entre caminhos plausíveis.",
+        "Porque a cada pergunta o modelo troca de idioma interno aleatoriamente."
+      ],
+      "correctIndex": 2,
+      "explanation": "Gabaritou a essência da GenAI! Modelos generativos modelam distribuições de probabilidade e amostram as continuações plausíveis, o que permite variedade criativa mantendo coerência."
+    }
+  ]
+}

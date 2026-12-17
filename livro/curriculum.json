@@ -1,0 +1,177 @@
+{
+  "title": "Centro de Aprendizado de IA",
+  "subtitle": "Do Zero Absoluto à Engenharia de Agentes, LLMs, CLI e APIs — com foco aplicado em Produção de Conteúdo",
+  "modules": [
+    {
+      "id": "modulo-01",
+      "number": 1,
+      "title": "A Base Sólida: O que é IA e Como Máquinas Aprendem",
+      "englishSubtitle": "AI, Machine Learning, Deep Learning & Generative AI",
+      "status": "available",
+      "estimatedMinutes": 45,
+      "summary": "Construa o modelo mental verdadeiro sobre Inteligência Artificial: entenda a diferença entre código tradicional e aprendizado estatístico, como redes neurais ajustam pesos no treinamento e geram respostas na inferência.",
+      "chapters": [
+        {
+          "id": "01-hierarquia-da-ia",
+          "number": "1.1",
+          "title": "As Bonecas Russas da IA: AI, Machine Learning e Deep Learning",
+          "file": "livro/modulo-01/01-hierarquia-da-ia.md",
+          "minutes": 10
+        },
+        {
+          "id": "02-codigo-vs-aprendizado",
+          "number": "1.2",
+          "title": "Regras vs. Padrões: Programação Tradicional vs. Machine Learning",
+          "file": "livro/modulo-01/02-codigo-vs-aprendizado.md",
+          "minutes": 11
+        },
+        {
+          "id": "03-redes-neurais-pesos-inferencia",
+          "number": "1.3",
+          "title": "Por Dentro da Rede Neural: Dados, Pesos, Vieses, Treinamento e Inferência",
+          "file": "livro/modulo-01/03-redes-neurais-pesos-inferencia.md",
+          "minutes": 14
+        },
+        {
+          "id": "04-preditiva-vs-generativa",
+          "number": "1.4",
+          "title": "Julgar vs. Criar: IA Discriminativa vs. IA Generativa (GenAI)",
+          "file": "livro/modulo-01/04-preditiva-vs-generativa.md",
+          "minutes": 10
+        },
+        {
+          "id": "05-laboratorio-modulo-01",
+          "number": "Lab 1",
+          "title": "Laboratório Prático: Diagnosticando Problemas Reais de Conteúdo e IA",
+          "file": "laboratorios/modulo-01-lab.md",
+          "minutes": 12,
+          "isLab": true
+        }
+      ],
+      "examId": "modulo-01"
+    },
+    {
+      "id": "modulo-02",
+      "number": 2,
+      "title": "Por Dentro dos LLMs (Grandes Modelos de Linguagem)",
+      "englishSubtitle": "Transformers, Tokenization, Embeddings, Training & Reasoning",
+      "status": "upcoming",
+      "estimatedMinutes": 60,
+      "summary": "Descubra como o Transformer e o Self-Attention revolucionaram a IA, por que modelos leem Tokens em vez de palavras, o que são Embeddings e como controlar Context Window, Temperature e Hallucinations.",
+      "topics": [
+        "Arquitetura Transformer e Autoatenção (Self-Attention)",
+        "Tokenização (Tokenization) e Tokens na prática",
+        "Incorporações Vetoriais (Embeddings) e espaço semântico",
+        "Pre-training, Supervised Fine-Tuning (SFT) e RLHF",
+        "Context Window, Temperature, Top-P e Reasoning Models"
+      ]
+    },
+    {
+      "id": "modulo-03",
+      "number": 3,
+      "title": "Engenharia de Prompt e Engenharia de Contexto",
+      "englishSubtitle": "Prompt Engineering, Context Engineering & Structured Outputs",
+      "status": "upcoming",
+      "estimatedMinutes": 55,
+      "summary": "Domine instruções determinísticas: System Prompts, Few-Shot, Chain-of-Thought, saídas estruturadas em JSON/XML, guias de voz autoral e sistemas de reaproveitamento multicanal (Content Repurposing).",
+      "topics": [
+        "System Prompt vs. User Prompt e XML/Markdown Tags",
+        "Zero-Shot, Few-Shot, Chain-of-Thought (CoT) e Self-Critique",
+        "Saídas Estruturadas (Structured Outputs & JSON Schemas)",
+        "Context Engineering e prevenção de Context Rot",
+        "Lab: Motor de voz editorial e Content Repurposing"
+      ]
+    },
+    {
+      "id": "modulo-04",
+      "number": 4,
+      "title": "IA Multimodal: Imagem, Áudio, Vídeo e Visão",
+      "englishSubtitle": "Diffusion Models, VLMs, TTS/STT & Video Generation",
+      "status": "upcoming",
+      "estimatedMinutes": 55,
+      "summary": "Compreenda modelos de difusão, Latent Space, LoRA, Visão Computacional em LLMs (VLMs), síntese e transcrição de voz (TTS/STT) e consistência visual para produção audiovisual.",
+      "topics": [
+        "Diffusion Models, Latent Space, Seeds e LoRA",
+        "Modelos de Visão e Linguagem (VLMs)",
+        "Áudio: Speech-to-Text (STT), Text-to-Speech (TTS) e Voice Cloning",
+        "Vídeo Generativo, Keyframes e Character Consistency",
+        "Lab: Pipeline audiovisual completo para criadores"
+      ]
+    },
+    {
+      "id": "modulo-05",
+      "number": 5,
+      "title": "Perdendo o Medo da Tela Preta: Terminal e CLI",
+      "englishSubtitle": "Command-Line Interface, Shell, Environment Variables & AI CLIs",
+      "status": "upcoming",
+      "estimatedMinutes": 50,
+      "summary": "Ganhe autonomia técnica no computador: navegue pelo Shell (PowerShell/Bash), domine variáveis de ambiente (.env), Pipes, npm/npx, Python/uv, Git básico e assistentes de IA direto na CLI.",
+      "topics": [
+        "Terminal vs. Shell vs. CLI (vs. GUI)",
+        "Navegação, arquivos, .env e Pipes (stdin/stdout)",
+        "Gerenciadores (npm/npx, pip/uv), Git, JSON e Markdown",
+        "Operando CLIs de IA e automação de mídia em lote"
+      ]
+    },
+    {
+      "id": "modulo-06",
+      "number": 6,
+      "title": "APIs, SDKs e Automações Programáticas",
+      "englishSubtitle": "REST APIs, API Keys, Streaming, Pricing, SDKs & Webhooks",
+      "status": "upcoming",
+      "estimatedMinutes": 65,
+      "summary": "Saia das interfaces prontas e conecte modelos de IA aos seus próprios scripts e plataformas (incluindo a futura integração do Tutor ao vivo nesta plataforma!).",
+      "topics": [
+        "HTTP, REST, Endpoints, Headers e Payloads JSON",
+        "API Keys, Rate Limits, Context Caching, Batch e Streaming",
+        "Primeiras chamadas com cURL e SDKs oficiais",
+        "Webhooks, n8n/Make e integração do Tutor via API"
+      ]
+    },
+    {
+      "id": "modulo-07",
+      "number": 7,
+      "title": "Memória Externa, Busca Semântica e RAG",
+      "englishSubtitle": "Retrieval-Augmented Generation, Chunking & Vector Databases",
+      "status": "upcoming",
+      "estimatedMinutes": 60,
+      "summary": "Dê uma biblioteca própria e verificável à IA: fatiamento de documentos (Chunking), bancos vetoriais, busca híbrida, Reranking e construção de um Segundo Cérebro (Second Brain).",
+      "topics": [
+        "RAG vs. Fine-Tuning vs. Long Context",
+        "Document Ingestion, Chunking e Vector Databases",
+        "Semantic Search, Hybrid Search, Reranking e Grounding",
+        "Lab: Segundo Cérebro com seu acervo de conteúdos"
+      ]
+    },
+    {
+      "id": "modulo-08",
+      "number": 8,
+      "title": "Agentes de IA, Ferramentas e Protocolo MCP",
+      "englishSubtitle": "AI Agents, Tool Calling, ReAct, Skills & Model Context Protocol",
+      "status": "upcoming",
+      "estimatedMinutes": 70,
+      "summary": "Domine sistemas autônomos que raciocinam e agem: ciclo ReAct, Function/Tool Calling, Sandboxing, Human-in-the-Loop, Skills (SKILL.md), Hooks e servidores MCP.",
+      "topics": [
+        "LLM Passivo vs. Workflow Fixo vs. AI Agent Autônomo",
+        "Agent Loop, ReAct (Reason + Act) e Tool Calling",
+        "Memória de agentes, Sandboxing e Human-in-the-Loop (HITL)",
+        "Model Context Protocol (MCP), Skills, Rules e Hooks"
+      ]
+    },
+    {
+      "id": "modulo-09",
+      "number": 9,
+      "title": "Sistemas Multiagentes, IA Local, Evals e Projeto Final",
+      "englishSubtitle": "Multi-Agent Systems, Local LLMs, Evals, Guardrails & Capstone",
+      "status": "upcoming",
+      "estimatedMinutes": 75,
+      "summary": "Orquestre equipes de agentes especializados, rode modelos abertos localmente (Ollama/Quantization), implemente avaliações de qualidade (Evals) e construa sua Redação Multiagente.",
+      "topics": [
+        "Orquestração Multiagente (Orchestrator-Workers, Handoffs, Swarms)",
+        "Modelos Locais/Open-Weight (Ollama, VRAM, Quantization)",
+        "Evals, LLM-as-a-Judge, Guardrails e Prompt Injection",
+        "Projeto Final: Redação Multiagente de Conteúdo"
+      ]
+    }
+  ]
+}
