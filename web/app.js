@@ -6,6 +6,15 @@
     completedChapters: {},
     examScores: {},
     deletedDoubts: {},
+    localDoubts: [],
+    tutorConfig: {
+      apiUrl: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      apiKey: "",
+      model: "gemini-2.5-flash",
+      mode: "explicador",
+      contextChapterKey: ""
+    },
+    tutorMessages: [],
     theme: "dark",
     font: "md",
     lastTab: "trilha"
@@ -34,7 +43,10 @@
     activeExamId: null,
     examSession: null,
     glossaryQuery: "",
-    doubtsQuery: ""
+    doubtsQuery: "",
+    tutorLoading: false,
+    tutorError: "",
+    showApiKey: false
   };
 
   const rootEl = document.getElementById("app-root");
@@ -609,14 +621,375 @@
     });
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatSimpleMarkdown(text) {
+    const blocks = [];
+    let out = String(text || "").replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+      const idx = blocks.length;
+      blocks.push(`<pre><code>${escapeHtml(code.trim())}</code></pre>`);
+      return `@@CODE_BLOCK_${idx}@@`;
+    });
+
+    out = escapeHtml(out);
+    out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    out = out.replace(/\n/g, "<br />");
+    out = out.replace(/@@CODE_BLOCK_(\d+)@@/g, (_, i) => blocks[Number(i)]);
+    return out;
+  }
+
+  function stripHtmlToText(html) {
+    const div = document.createElement("div");
+    div.innerHTML = html || "";
+    return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
+  }
+
+  function buildTutorSystemPrompt() {
+    const cfg = state.tutorConfig || defaultState.tutorConfig;
+    const isExamMode = cfg.mode === "prova";
+
+    let basePrompt = isExamMode
+      ? "Você é o Examinador Socrático oficial do Centro de Aprendizado de IA (AprendeAI). Avalie o aluno com rigor: faça APENAS UMA pergunta por vez, aguarde a resposta, não entregue a resposta antes de ele tentar, dê feedback direto sobre acertos e lacunas e mantenha um mapa de domínio de 0 a 5."
+      : "Você é o Tutor Explicador oficial do Centro de Aprendizado de IA (AprendeAI). Responda sempre em Português (PT-BR) com clareza, profundidade em primeiros princípios, uma analogia concreta do mundo real, explicação técnica acessível debaixo do capô e destaque termos importantes no formato *Tradução Conceitual* (**English Term**). Nunca sonegue respostas quando o aluno tiver uma dúvida.";
+
+    if (cfg.contextChapterKey && DATA.chapters[cfg.contextChapterKey]) {
+      const chObj = getAllAvailableChapters().find((c) => c.key === cfg.contextChapterKey);
+      const plain = stripHtmlToText(DATA.chapters[cfg.contextChapterKey]).slice(0, 6000);
+      basePrompt += `\n\nContexto da aula selecionada (${chObj ? chObj.number + " - " + chObj.title : cfg.contextChapterKey}):\n${plain}`;
+    }
+
+    return basePrompt;
+  }
+
+  async function sendTutorMessage(userText) {
+    const cfg = state.tutorConfig || defaultState.tutorConfig;
+    const apiUrl = (cfg.apiUrl || "").trim();
+    const apiKey = (cfg.apiKey || "").trim();
+
+    if (!apiUrl) {
+      currentView.tutorError = "Informe o Link da API nas configurações acima antes de enviar.";
+      renderTutorTab();
+      return;
+    }
+
+    const history = state.tutorMessages || [];
+    history.push({ role: "user", content: userText, ts: Date.now() });
+    state.tutorMessages = history;
+    saveState();
+
+    currentView.tutorLoading = true;
+    currentView.tutorError = "";
+    renderTutorTab();
+
+    try {
+      const systemPrompt = buildTutorSystemPrompt();
+      const isGemini = apiUrl.includes("generativelanguage.googleapis.com");
+      let replyText = "";
+
+      if (isGemini) {
+        const endpoint = apiKey
+          ? apiUrl + (apiUrl.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(apiKey)
+          : apiUrl;
+
+        const contents = history.map((m) => ({
+          role: m.role === "assistant" ? "model" : "user",
+          parts: [{ text: m.content }]
+        }));
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error((data && data.error && data.error.message) || `Erro HTTP ${res.status}`);
+        }
+        replyText =
+          (data.candidates &&
+            data.candidates[0] &&
+            data.candidates[0].content &&
+            data.candidates[0].content.parts &&
+            data.candidates[0].content.parts.map((p) => p.text || "").join("")) ||
+          "";
+      } else {
+        const headers = { "Content-Type": "application/json" };
+        if (apiKey) headers["Authorization"] = `Bearer ${apiKey}`;
+
+        const messages = [
+          { role: "system", content: systemPrompt },
+          ...history.map((m) => ({ role: m.role, content: m.content }))
+        ];
+
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            model: (cfg.model || "gpt-4o-mini").trim(),
+            messages
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error((data && data.error && data.error.message) || `Erro HTTP ${res.status}`);
+        }
+        replyText =
+          (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) ||
+          data.reply ||
+          data.response ||
+          "";
+      }
+
+      if (!replyText) throw new Error("A API respondeu sem texto.");
+      history.push({ role: "assistant", content: replyText, ts: Date.now(), questionRef: userText });
+      state.tutorMessages = history;
+      saveState();
+    } catch (err) {
+      currentView.tutorError = "Falha ao consultar API: " + (err && err.message ? err.message : String(err));
+    } finally {
+      currentView.tutorLoading = false;
+      renderTutorTab();
+    }
+  }
+
+  function renderTutorTab() {
+    backBtnEl.classList.add("hidden");
+    progressTrackEl.classList.add("hidden");
+    topbarTitleEl.textContent = "Tutor IA";
+
+    const cfg = Object.assign({}, defaultState.tutorConfig, state.tutorConfig || {});
+    state.tutorConfig = cfg;
+    const msgs = state.tutorMessages || [];
+    const chapters = getAllAvailableChapters();
+
+    const chapterOptions = chapters
+      .map(
+        (c) =>
+          `<option value="${c.key}" ${cfg.contextChapterKey === c.key ? "selected" : ""}>Módulo ${c.moduleNumber} · ${c.number} — ${c.title}</option>`
+      )
+      .join("");
+
+    const hasConfig = Boolean((cfg.apiUrl || "").trim() && ((cfg.apiKey || "").trim() || !cfg.apiUrl.includes("googleapis.com")));
+
+    const chatHtml = msgs.length
+      ? msgs
+          .map((m, idx) => {
+            if (m.role === "user") {
+              return `<div class="chat-msg user">${escapeHtml(m.content).replace(/\n/g, "<br />")}</div>`;
+            }
+            return `
+              <div class="chat-msg assistant">
+                <div>${formatSimpleMarkdown(m.content)}</div>
+                <div style="margin-top:0.55rem;display:flex;justify-content:flex-end;">
+                  <button type="button" class="secondary-btn" data-save-doubt="${idx}" style="padding:0.28rem 0.65rem;font-size:0.75rem;">
+                    Salvar no Caderno de Dúvidas
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("")
+      : `<div style="color:var(--text-muted);text-align:center;margin:auto;padding:1.5rem 0.5rem;font-size:0.92rem;">
+           Configure o <strong>Link da API</strong> e sua <strong>API Key</strong> acima e envie qualquer dúvida sobre IA, código ou sobre os capítulos.
+         </div>`;
+
+    rootEl.innerHTML = `
+      <details class="module-card" style="margin-bottom:1rem;" ${!hasConfig ? "open" : ""}>
+        <summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">
+          <span>⚙️ Configuração da API do Tutor</span>
+          <span class="badge ${cfg.apiUrl ? "badge-success" : "badge-muted"}">${cfg.apiUrl ? "Link configurado" : "Configurar"}</span>
+        </summary>
+        <div class="tutor-config-grid">
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="secondary-btn" id="preset-gemini" style="padding:0.35rem 0.7rem;font-size:0.78rem;">Usar Gemini API</button>
+            <button type="button" class="secondary-btn" id="preset-openai" style="padding:0.35rem 0.7rem;font-size:0.78rem;">Usar OpenAI / Compatível</button>
+          </div>
+
+          <div>
+            <label class="field-label" for="tutor-api-url">Link da API (Endpoint URL)</label>
+            <input type="url" class="field-input" id="tutor-api-url" placeholder="https://..." value="${escapeHtml(cfg.apiUrl)}" />
+          </div>
+
+          <div>
+            <label class="field-label" for="tutor-api-key">Chave da API (API Key — salva só neste aparelho)</label>
+            <div style="display:flex;gap:0.4rem;">
+              <input type="${currentView.showApiKey ? "text" : "password"}" class="field-input" id="tutor-api-key" placeholder="Cole sua API Key aqui..." value="${escapeHtml(cfg.apiKey)}" />
+              <button type="button" class="secondary-btn" id="toggle-key-vis" style="padding:0 0.8rem;font-size:0.8rem;">${currentView.showApiKey ? "Ocultar" : "Ver"}</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
+            <div>
+              <label class="field-label" for="tutor-model">Modelo (para APIs compatíveis)</label>
+              <input type="text" class="field-input" id="tutor-model" placeholder="gemini-2.5-flash" value="${escapeHtml(cfg.model)}" />
+            </div>
+            <div>
+              <label class="field-label" for="tutor-mode">Modo do Tutor</label>
+              <select class="field-select" id="tutor-mode">
+                <option value="explicador" ${cfg.mode === "explicador" ? "selected" : ""}>Tutor Explicador</option>
+                <option value="prova" ${cfg.mode === "prova" ? "selected" : ""}>Prova Socrática</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="tutor-context-ch">Contexto de Aula (opcional)</label>
+            <select class="field-select" id="tutor-context-ch">
+              <option value="">Livre (sem capítulo específico)</option>
+              ${chapterOptions}
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <div class="chat-box" id="tutor-chat-box">
+        ${chatHtml}
+        ${currentView.tutorLoading ? `<div class="chat-msg assistant" style="opacity:0.75;">Pensando...</div>` : ""}
+      </div>
+
+      ${
+        currentView.tutorError
+          ? `<div class="feedback-box err" style="margin-bottom:0.8rem;">${escapeHtml(currentView.tutorError)}</div>`
+          : ""
+      }
+
+      <div class="chat-composer">
+        <textarea class="chat-textarea" id="tutor-input" placeholder="Digite sua dúvida para o Tutor..." ${currentView.tutorLoading ? "disabled" : ""}></textarea>
+        <button type="button" class="primary-btn" id="tutor-send-btn" style="height:48px;" ${currentView.tutorLoading ? "disabled" : ""}>
+          Enviar
+        </button>
+      </div>
+
+      ${
+        msgs.length
+          ? `<div style="display:flex;justify-content:flex-end;margin-top:0.6rem;">
+               <button type="button" class="secondary-btn" id="tutor-clear-btn" style="padding:0.35rem 0.75rem;font-size:0.78rem;">Limpar conversa</button>
+             </div>`
+          : ""
+      }
+    `;
+
+    const chatBox = document.getElementById("tutor-chat-box");
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    document.getElementById("preset-gemini").addEventListener("click", () => {
+      state.tutorConfig.apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+      state.tutorConfig.model = "gemini-2.5-flash";
+      saveState();
+      renderTutorTab();
+    });
+
+    document.getElementById("preset-openai").addEventListener("click", () => {
+      state.tutorConfig.apiUrl = "https://api.openai.com/v1/chat/completions";
+      state.tutorConfig.model = "gpt-4o-mini";
+      saveState();
+      renderTutorTab();
+    });
+
+    document.getElementById("tutor-api-url").addEventListener("input", (e) => {
+      state.tutorConfig.apiUrl = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("tutor-api-key").addEventListener("input", (e) => {
+      state.tutorConfig.apiKey = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("tutor-model").addEventListener("input", (e) => {
+      state.tutorConfig.model = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("tutor-mode").addEventListener("change", (e) => {
+      state.tutorConfig.mode = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("tutor-context-ch").addEventListener("change", (e) => {
+      state.tutorConfig.contextChapterKey = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("toggle-key-vis").addEventListener("click", () => {
+      currentView.showApiKey = !currentView.showApiKey;
+      renderTutorTab();
+    });
+
+    const inputEl = document.getElementById("tutor-input");
+    const sendAction = () => {
+      const val = inputEl.value.trim();
+      if (!val || currentView.tutorLoading) return;
+      inputEl.value = "";
+      sendTutorMessage(val);
+    };
+
+    document.getElementById("tutor-send-btn").addEventListener("click", sendAction);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendAction();
+      }
+    });
+
+    const clearBtn = document.getElementById("tutor-clear-btn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        state.tutorMessages = [];
+        currentView.tutorError = "";
+        saveState();
+        renderTutorTab();
+      });
+    }
+
+    rootEl.querySelectorAll("[data-save-doubt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-save-doubt"));
+        const msg = msgs[idx];
+        if (!msg) return;
+        const chObj = cfg.contextChapterKey
+          ? chapters.find((c) => c.key === cfg.contextChapterKey)
+          : null;
+        const today = new Date().toLocaleDateString("pt-BR");
+        const qText = msg.questionRef || "Dúvida salva do Tutor";
+        if (!state.localDoubts) state.localDoubts = [];
+        state.localDoubts.unshift({
+          id: "local-" + Date.now(),
+          title: qText,
+          date: today,
+          module: chObj ? `Módulo ${chObj.moduleNumber} · ${chObj.number}` : "Tutor IA",
+          question: qText,
+          html: `<h2>Pergunta</h2><p>${escapeHtml(qText)}</p><h2>Explicação do Tutor</h2><div>${formatSimpleMarkdown(msg.content)}</div>`
+        });
+        saveState();
+        btn.textContent = "✓ Salva no Caderno!";
+        btn.disabled = true;
+      });
+    });
+  }
+
   function renderDoubtsTab() {
     backBtnEl.classList.add("hidden");
     progressTrackEl.classList.add("hidden");
     topbarTitleEl.textContent = "Caderno de Dúvidas";
 
     const deletedMap = state.deletedDoubts || {};
-    const visibleDoubts = DATA.doubts.filter((d) => !deletedMap[d.id]);
-    const hiddenCount = DATA.doubts.length - visibleDoubts.length;
+    const allDoubts = [...(state.localDoubts || []), ...DATA.doubts];
+    const visibleDoubts = allDoubts.filter((d) => !deletedMap[d.id]);
+    const hiddenCount = allDoubts.length - visibleDoubts.length;
 
     const items = visibleDoubts
       .map(
@@ -704,6 +1077,8 @@
       renderExamsTab();
     } else if (currentView.tab === "glossario") {
       renderGlossaryTab();
+    } else if (currentView.tab === "tutor") {
+      renderTutorTab();
     } else if (currentView.tab === "duvidas") {
       renderDoubtsTab();
     }

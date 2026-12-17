@@ -1,11 +1,11 @@
-const CACHE_NAME = "aprendeai-mxrwq105";
+const CACHE_NAME = "aprendeai-mxrxl89o";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json?v=2",
-  "./assets/style.css?v=mxrwq105",
-  "./assets/app.js?v=mxrwq105",
-  "./assets/course-data.js?v=mxrwq105",
+  "./assets/style.css?v=mxrxl89o",
+  "./assets/app.js?v=mxrxl89o",
+  "./assets/course-data.js?v=mxrxl89o",
   "./icons/icon-192.png?v=2",
   "./icons/icon-512.png?v=2"
 ];
