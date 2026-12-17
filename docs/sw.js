@@ -1,11 +1,11 @@
-const CACHE_NAME = "tutoria-mxs4yfgt";
+const CACHE_NAME = "tutoria-mxs56oli";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json?v=3",
-  "./assets/style.css?v=mxs4yfgt",
-  "./assets/app.js?v=mxs4yfgt",
-  "./assets/course-data.js?v=mxs4yfgt",
+  "./assets/style.css?v=mxs56oli",
+  "./assets/app.js?v=mxs56oli",
+  "./assets/course-data.js?v=mxs56oli",
   "./icons/icon-192.png?v=3",
   "./icons/icon-512.png?v=3"
 ];
