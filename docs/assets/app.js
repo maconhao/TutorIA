@@ -5,6 +5,7 @@
   const defaultState = {
     completedChapters: {},
     examScores: {},
+    deletedDoubts: {},
     theme: "dark",
     font: "md",
     lastTab: "trilha"
@@ -613,10 +614,19 @@
     progressTrackEl.classList.add("hidden");
     topbarTitleEl.textContent = "Caderno de Dúvidas";
 
-    const items = DATA.doubts
+    const deletedMap = state.deletedDoubts || {};
+    const visibleDoubts = DATA.doubts.filter((d) => !deletedMap[d.id]);
+    const hiddenCount = DATA.doubts.length - visibleDoubts.length;
+
+    const items = visibleDoubts
       .map(
         (d) => `
         <article class="reader-card" style="margin-bottom:1.1rem;">
+          <div style="display:flex;justify-content:flex-end;margin-bottom:0.6rem;">
+            <button type="button" class="secondary-btn" data-delete-doubt="${d.id}" style="padding:0.32rem 0.7rem;font-size:0.8rem;color:var(--danger);border-color:var(--danger-bg);">
+              Excluir dúvida
+            </button>
+          </div>
           <div class="prose">${d.html}</div>
         </article>
       `
@@ -628,9 +638,37 @@
         <span class="hero-kicker">Memória Personalizada de Estudos</span>
         <h1>Seu Caderno de Dúvidas Resolvidas</h1>
         <p>Toda dúvida importante que você tirar com seu <strong>Tutor Explicador</strong> no chat é transformada em uma ficha didática na pasta <code>duvidas/</code> e sincronizada aqui para consulta no celular.</p>
+        ${
+          hiddenCount > 0
+            ? `<div style="margin-top:0.8rem;">
+                 <button type="button" class="secondary-btn" id="restore-doubts-btn" style="padding:0.4rem 0.8rem;font-size:0.82rem;">
+                   Restaurar ${hiddenCount} dúvida(s) excluída(s)
+                 </button>
+               </div>`
+            : ""
+        }
       </section>
-      ${items}
+      ${items || `<p style="color:var(--text-muted);text-align:center;padding:2rem 0;">Nenhuma dúvida visível no caderno.</p>`}
     `;
+
+    rootEl.querySelectorAll("[data-delete-doubt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-delete-doubt");
+        if (!state.deletedDoubts) state.deletedDoubts = {};
+        state.deletedDoubts[id] = true;
+        saveState();
+        renderDoubtsTab();
+      });
+    });
+
+    const restoreBtn = document.getElementById("restore-doubts-btn");
+    if (restoreBtn) {
+      restoreBtn.addEventListener("click", () => {
+        state.deletedDoubts = {};
+        saveState();
+        renderDoubtsTab();
+      });
+    }
   }
 
   function updateReadingScrollBar() {
