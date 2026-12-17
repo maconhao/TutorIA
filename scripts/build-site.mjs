@@ -275,22 +275,101 @@ function build() {
   // Write static output to docs/
   const docsDir = path.join(ROOT, "docs");
   const assetsDir = path.join(docsDir, "assets");
+  const docsIconsDir = path.join(docsDir, "icons");
   fs.mkdirSync(assetsDir, { recursive: true });
+  fs.mkdirSync(docsIconsDir, { recursive: true });
 
   fs.copyFileSync(path.join(ROOT, "web", "index.html"), path.join(docsDir, "index.html"));
   fs.copyFileSync(path.join(ROOT, "web", "style.css"), path.join(assetsDir, "style.css"));
   fs.copyFileSync(path.join(ROOT, "web", "app.js"), path.join(assetsDir, "app.js"));
   fs.writeFileSync(path.join(docsDir, ".nojekyll"), "", "utf8");
 
+  const webIconsDir = path.join(ROOT, "web", "icons");
+  if (fs.existsSync(webIconsDir)) {
+    for (const iconFile of fs.readdirSync(webIconsDir)) {
+      fs.copyFileSync(path.join(webIconsDir, iconFile), path.join(docsIconsDir, iconFile));
+    }
+  }
+
   const manifest = {
+    id: "./",
     name: "Centro de Aprendizado de IA",
-    short_name: "Tutor IA",
+    short_name: "AprendeAI",
+    description: "Livro didático de IA, glossário bilíngue PT/EN, caderno de dúvidas e provas dos módulos.",
     start_url: "./index.html",
+    scope: "./",
     display: "standalone",
+    orientation: "portrait-primary",
     background_color: "#0b1120",
-    theme_color: "#0f172a"
+    theme_color: "#0b1120",
+    icons: [
+      {
+        src: "./icons/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any"
+      },
+      {
+        src: "./icons/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any"
+      },
+      {
+        src: "./icons/icon-512.png",
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable"
+      }
+    ]
   };
   fs.writeFileSync(path.join(docsDir, "manifest.json"), JSON.stringify(manifest, null, 2), "utf8");
+
+  const cacheVersion = `aprendeai-v${Date.now()}`;
+  const swCode = `const CACHE_NAME = "${cacheVersion}";
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./assets/style.css",
+  "./assets/app.js",
+  "./assets/course-data.js",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === "basic") {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
+`;
+  fs.writeFileSync(path.join(docsDir, "sw.js"), swCode, "utf8");
 
   const payload = { curriculum, chapters, glossary, exams, doubts };
   fs.writeFileSync(
