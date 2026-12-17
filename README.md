@@ -22,7 +22,7 @@ Diferente de anotações estáticas ou chats soltos que se perdem no histórico,
 - **Provas de Fim de Módulo** (quiz interativo no app + modo examinador socrático no chat) e **Caderno de Dúvidas** colapsável.
 
 > [!NOTE]
-> **Status atual do projeto:** Estrutura completa, PWA instalável, Glossário PT↔EN, Aba Tutor e **Módulo 1 (A Base Sólida)** disponíveis e publicados. Os Módulos 2 a 9 seguem em desenvolvimento progressivo na trilha abaixo.
+> **Status atual do projeto:** Estrutura completa, PWA instalável, Glossário PT↔EN, Aba Tutor, **Módulo 1 (A Base Sólida)** e **Módulo 2 (Por Dentro dos LLMs)** disponíveis e publicados. Os Módulos 3 a 9 seguem em desenvolvimento progressivo na trilha abaixo.
 
 ---
 
@@ -31,7 +31,7 @@ Diferente de anotações estáticas ou chats soltos que se perdem no histórico,
 | Módulo | Tema Principal | Conceitos-Chave (PT ↔ EN) | Status |
 | :---: | :--- | :--- | :---: |
 | **1** | **A Base Sólida** | *AI, Machine Learning, Deep Learning, Weights, Biases, Training, Inference, GenAI* + Lab e Prova | ✅ Disponível |
-| **2** | **Por Dentro dos LLMs** | *Transformers, Self-Attention, Tokens, Embeddings, SFT, RLHF, Context Window, Temperature* | 🚧 Em breve |
+| **2** | **Por Dentro dos LLMs** | *Tokens, Embeddings, Transformers, Self-Attention, SFT, RLHF, Context Window, Temperature, Reasoning* + Lab e Prova | ✅ Disponível |
 | **3** | **Prompt & Context Engineering** | *System Prompt, Few-Shot, Chain-of-Thought, Structured Outputs (JSON/XML), Context Rot* | 🚧 Em breve |
 | **4** | **IA Multimodal** | *Diffusion Models, Latent Space, LoRA, VLMs, Speech-to-Text, Text-to-Speech* | 🚧 Em breve |
 | **5** | **Terminal e CLI** | *Shell, Environment Variables (`.env`), Pipes, npm/npx, uv, Git, AI CLIs* | 🚧 Em breve |

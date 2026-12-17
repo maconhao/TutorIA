@@ -16,7 +16,7 @@ Bem-vindo ao seu **Centro de Aprendizado de IA**! Todos os arquivos-fonte deste 
 ## Ordem dos 9 Módulos
 
 1. **Módulo 1 — A Base Sólida:** AI, Machine Learning, Deep Learning, Redes Neurais, Pesos, Treinamento, Inferência e GenAI *(Disponível completo + Lab + Prova)*
-2. **Módulo 2 — Por Dentro dos LLMs:** Transformers, Self-Attention, Tokens, Embeddings, SFT, RLHF, Context Window, Temperature e Reasoning Models
+2. **Módulo 2 — Por Dentro dos LLMs:** Tokens, Embeddings, Transformers, Self-Attention, Pre-training, SFT, RLHF, Context Window, Temperature e Reasoning Models *(Disponível completo + Lab + Prova)*
 3. **Módulo 3 — Engenharia de Prompt e Contexto:** System Prompts, Few-Shot, CoT, Saídas Estruturadas (JSON/XML) e sistemas editoriais de conteúdo
 4. **Módulo 4 — IA Multimodal:** Difusão, Latent Space, LoRA, Visão (VLMs), Áudio (TTS/STT) e Vídeo Generativo
 5. **Módulo 5 — Terminal e CLI:** Shell, variáveis `.env`, Pipes, npm/npx, Python/uv, Git e CLIs de IA

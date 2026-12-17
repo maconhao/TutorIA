@@ -54,17 +54,56 @@
       "id": "modulo-02",
       "number": 2,
       "title": "Por Dentro dos LLMs (Grandes Modelos de Linguagem)",
-      "englishSubtitle": "Transformers, Tokenization, Embeddings, Training & Reasoning",
-      "status": "upcoming",
-      "estimatedMinutes": 60,
-      "summary": "Descubra como o Transformer e o Self-Attention revolucionaram a IA, por que modelos leem Tokens em vez de palavras, o que são Embeddings e como controlar Context Window, Temperature e Hallucinations.",
-      "topics": [
-        "Arquitetura Transformer e Autoatenção (Self-Attention)",
-        "Tokenização (Tokenization) e Tokens na prática",
-        "Incorporações Vetoriais (Embeddings) e espaço semântico",
-        "Pre-training, Supervised Fine-Tuning (SFT) e RLHF",
-        "Context Window, Temperature, Top-P e Reasoning Models"
-      ]
+      "englishSubtitle": "Tokenization, Embeddings, Transformers, Training & Reasoning",
+      "status": "available",
+      "estimatedMinutes": 78,
+      "summary": "Abra a caixa-preta dos LLMs: descubra por que modelos leem Tokens em vez de palavras, como significados viram coordenadas em Embeddings, o motor do Transformer e Self-Attention, como um modelo nasce (Pre-training, SFT e RLHF) e como pilotar Context Window, Temperature, Alucinações e Reasoning Models.",
+      "chapters": [
+        {
+          "id": "01-tokenizacao-e-tokens",
+          "number": "2.1",
+          "title": "Como o LLM Lê o Mundo: Tokenização (Tokenization) e Tokens",
+          "file": "livro/modulo-02/01-tokenizacao-e-tokens.md",
+          "minutes": 11
+        },
+        {
+          "id": "02-embeddings-espaco-semantico",
+          "number": "2.2",
+          "title": "O Mapa do Significado: Incorporações Vetoriais (Embeddings)",
+          "file": "livro/modulo-02/02-embeddings-espaco-semantico.md",
+          "minutes": 12
+        },
+        {
+          "id": "03-arquitetura-transformer-autoatencao",
+          "number": "2.3",
+          "title": "O Motor da Revolução: Arquitetura Transformer e Autoatenção (Self-Attention)",
+          "file": "livro/modulo-02/03-arquitetura-transformer-autoatencao.md",
+          "minutes": 14
+        },
+        {
+          "id": "04-ciclo-de-vida-pretreino-sft-rlhf",
+          "number": "2.4",
+          "title": "Como um LLM Nasce: Pré-Treinamento (Pre-training), Ajuste Fino (SFT) e Alinhamento (RLHF)",
+          "file": "livro/modulo-02/04-ciclo-de-vida-pretreino-sft-rlhf.md",
+          "minutes": 12
+        },
+        {
+          "id": "05-controles-contexto-temperatura-raciocinio",
+          "number": "2.5",
+          "title": "Pilotando o LLM: Janela de Contexto, Temperatura, Alucinações e Modelos de Raciocínio",
+          "file": "livro/modulo-02/05-controles-contexto-temperatura-raciocinio.md",
+          "minutes": 14
+        },
+        {
+          "id": "06-laboratorio-modulo-02",
+          "number": "Lab 2",
+          "title": "Laboratório Prático: Enxergando Tokens, Calibrando Temperatura e Testando Raciocínio",
+          "file": "laboratorios/modulo-02-lab.md",
+          "minutes": 15,
+          "isLab": true
+        }
+      ],
+      "examId": "modulo-02"
     },
     {
       "id": "modulo-03",

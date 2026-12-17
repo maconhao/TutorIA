@@ -34,8 +34,8 @@ function formatInline(text) {
 
   // Links [label](url)
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  // Bold **text**
-  out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  // Bold **text** (non-greedy so nested *italic* inside **bold** renders cleanly)
+  out = out.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   // Italic *text*
   out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
