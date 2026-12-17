@@ -8,9 +8,9 @@
     deletedDoubts: {},
     localDoubts: [],
     tutorConfig: {
-      apiUrl: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      apiUrl: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       apiKey: "",
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       mode: "explicador",
       contextChapterKey: ""
     },
@@ -36,6 +36,13 @@
   }
 
   const state = loadState();
+  if (state.tutorConfig && state.tutorConfig.apiUrl && state.tutorConfig.apiUrl.includes("gemini-2.5-flash")) {
+    state.tutorConfig.apiUrl = state.tutorConfig.apiUrl.replace("gemini-2.5-flash", "gemini-3.5-flash-lite");
+    if (state.tutorConfig.model === "gemini-2.5-flash") {
+      state.tutorConfig.model = "gemini-3.5-flash-lite";
+    }
+    saveState();
+  }
 
   let currentView = {
     tab: state.lastTab || "trilha",
@@ -833,8 +840,8 @@
 
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;">
             <div>
-              <label class="field-label" for="tutor-model">Modelo (para APIs compatíveis)</label>
-              <input type="text" class="field-input" id="tutor-model" placeholder="gemini-2.5-flash" value="${escapeHtml(cfg.model)}" />
+              <label class="field-label" for="tutor-model">Modelo</label>
+              <input type="text" class="field-input" id="tutor-model" placeholder="gemini-3.5-flash-lite" value="${escapeHtml(cfg.model)}" />
             </div>
             <div>
               <label class="field-label" for="tutor-mode">Modo do Tutor</label>
@@ -886,8 +893,8 @@
     chatBox.scrollTop = chatBox.scrollHeight;
 
     document.getElementById("preset-gemini").addEventListener("click", () => {
-      state.tutorConfig.apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
-      state.tutorConfig.model = "gemini-2.5-flash";
+      state.tutorConfig.apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
+      state.tutorConfig.model = "gemini-3.5-flash-lite";
       saveState();
       renderTutorTab();
     });
@@ -910,7 +917,13 @@
     });
 
     document.getElementById("tutor-model").addEventListener("input", (e) => {
+      const newModel = e.target.value.trim();
       state.tutorConfig.model = e.target.value;
+      if (newModel && (state.tutorConfig.apiUrl || "").includes("generativelanguage.googleapis.com")) {
+        state.tutorConfig.apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${newModel}:generateContent`;
+        const urlInput = document.getElementById("tutor-api-url");
+        if (urlInput) urlInput.value = state.tutorConfig.apiUrl;
+      }
       saveState();
     });
 
