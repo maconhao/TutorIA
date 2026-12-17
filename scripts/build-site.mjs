@@ -293,7 +293,13 @@ function build() {
   fs.mkdirSync(assetsDir, { recursive: true });
   fs.mkdirSync(docsIconsDir, { recursive: true });
 
-  fs.copyFileSync(path.join(ROOT, "web", "index.html"), path.join(docsDir, "index.html"));
+  const buildId = Date.now().toString(36);
+  let indexHtml = fs.readFileSync(path.join(ROOT, "web", "index.html"), "utf8");
+  indexHtml = indexHtml
+    .replace("./assets/style.css", `./assets/style.css?v=${buildId}`)
+    .replace("./assets/course-data.js", `./assets/course-data.js?v=${buildId}`)
+    .replace("./assets/app.js", `./assets/app.js?v=${buildId}`);
+  fs.writeFileSync(path.join(docsDir, "index.html"), indexHtml, "utf8");
   fs.copyFileSync(path.join(ROOT, "web", "style.css"), path.join(assetsDir, "style.css"));
   fs.copyFileSync(path.join(ROOT, "web", "app.js"), path.join(assetsDir, "app.js"));
   fs.writeFileSync(path.join(docsDir, ".nojekyll"), "", "utf8");
@@ -339,17 +345,17 @@ function build() {
   };
   fs.writeFileSync(path.join(docsDir, "manifest.json"), JSON.stringify(manifest, null, 2), "utf8");
 
-  const cacheVersion = `aprendeai-v${Date.now()}`;
+  const cacheVersion = `aprendeai-${buildId}`;
   const swCode = `const CACHE_NAME = "${cacheVersion}";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json",
-  "./assets/style.css",
-  "./assets/app.js",
-  "./assets/course-data.js",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./manifest.json?v=2",
+  "./assets/style.css?v=${buildId}",
+  "./assets/app.js?v=${buildId}",
+  "./assets/course-data.js?v=${buildId}",
+  "./icons/icon-192.png?v=2",
+  "./icons/icon-512.png?v=2"
 ];
 
 self.addEventListener("install", (event) => {
@@ -370,8 +376,10 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const isSameOrigin = new URL(event.request.url).origin === self.location.origin;
+  const reqInit = isSameOrigin ? { cache: "no-cache" } : undefined;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, reqInit)
       .then((res) => {
         if (res && res.status === 200 && res.type === "basic") {
           const clone = res.clone();

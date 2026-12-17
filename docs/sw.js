@@ -1,13 +1,13 @@
-const CACHE_NAME = "aprendeai-v1797532530239";
+const CACHE_NAME = "aprendeai-mxrwq105";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json",
-  "./assets/style.css",
-  "./assets/app.js",
-  "./assets/course-data.js",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./manifest.json?v=2",
+  "./assets/style.css?v=mxrwq105",
+  "./assets/app.js?v=mxrwq105",
+  "./assets/course-data.js?v=mxrwq105",
+  "./icons/icon-192.png?v=2",
+  "./icons/icon-512.png?v=2"
 ];
 
 self.addEventListener("install", (event) => {
@@ -28,8 +28,10 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  const isSameOrigin = new URL(event.request.url).origin === self.location.origin;
+  const reqInit = isSameOrigin ? { cache: "no-cache" } : undefined;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, reqInit)
       .then((res) => {
         if (res && res.status === 200 && res.type === "basic") {
           const clone = res.clone();
