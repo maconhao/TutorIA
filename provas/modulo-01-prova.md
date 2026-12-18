@@ -1,25 +1,25 @@
 # Prova Final — Módulo 1: A Base Sólida da IA
 
-> Avalie seu domínio real sobre a hierarquia da IA, sistemas determinísticos vs. probabilísticos, funcionamento interno das redes neurais (Weights, Biases, Training, Inference, Overfitting) e IA Discriminativa vs. Generativa.
+> Avalie seu domínio prático sobre a hierarquia AI > ML > DL (incluindo IA Simbólica), sistemas determinísticos vs. probabilísticos, estrutura interna das redes neurais (Weights, Biases, Parameters, Loss Function, Backpropagation), Training vs. Inference, Overfitting vs. Generalization e orquestração entre IA Discriminativa e Generativa.
 > **Nota mínima recomendada:** 80%
 
 ---
 
-### Questão 1 *(Hierarquia AI > ML > DL)*
+### Questão 1 *(Hierarquia AI > ML > DL & IA Simbólica)*
 
-Um amigo diz: 'Nosso aplicativo não usa Inteligência Artificial (AI), ele usa apenas Deep Learning (Aprendizado Profundo)'. Por que essa frase está conceitualmente errada?
+Uma startup anuncia dois recursos em seu editor audiovisual: o Recurso X corta trechos onde o áudio fica abaixo de -40 dB por mais de 1,5s usando regras lógicas fixas programadas por engenheiros; o Recurso Y isola a voz humana no meio do barulho de trânsito usando uma rede neural de múltiplas camadas. Como esses dois recursos se classificam na hierarquia da área?
 
-- **A)** Porque Deep Learning e AI são tecnologias rivais criadas em décadas diferentes e incompatíveis entre si.
-- **B)** Porque Deep Learning é uma subárea dentro de Machine Learning, que por sua vez está dentro do guarda-chuva maior de Artificial Intelligence (AI).
-- **C)** Porque Deep Learning serve apenas para gerar imagens, enquanto AI serve apenas para textos e planilhas.
-- **D)** Porque todo sistema de AI é obrigado a usar Deep Learning desde 1956.
+- **A)** O Recurso X é Machine Learning clássico por operar com limiares numéricos fixos de decibéis, enquanto o Recurso Y é IA Simbólica por separar frequências sonoras em camadas lógicas.
+- **B)** Ambos pertencem ao Deep Learning moderno, pois qualquer processamento automatizado de trilhas digitais depende de redes neurais profundas calibradas previamente com amostras de áudio.
+- **C)** O Recurso X é automação por regras explícitas (como na IA Simbólica, sem Machine Learning), enquanto o Recurso Y usa Deep Learning — contido em Machine Learning e em AI.
+- **D)** O Recurso X faz parte de Artificial Intelligence (AI), mas o Recurso Y fica fora de AI por utilizar filtragem estatística de sinais acústicos em vez de árvores de regras humanas.
 
 <details>
 <summary><strong>Ver gabarito e explicação</strong></summary>
 
-**Resposta correta: B**
+**Resposta correta: C**
 
-Exato! A hierarquia funciona como bonecas russas: todo Deep Learning é um tipo de Machine Learning (baseado em redes neurais de múltiplas camadas), e todo Machine Learning faz parte de Artificial Intelligence (AI).
+Exato! Nem toda automação ou sistema de AI usa Machine Learning: regras explícitas escritas por humanos ('SE volume < -40 dB POR > 1,5s, ENTÃO cortar') seguem a lógica determinística/simbólica sem aprender com dados. Já isolar voz em ruído caótico exige uma rede neural profunda (Deep Learning), que é uma subárea dentro de Machine Learning, que por sua vez habita o guarda-chuva maior de Artificial Intelligence (AI).
 
 </details>
 
@@ -27,19 +27,19 @@ Exato! A hierarquia funciona como bonecas russas: todo Deep Learning é um tipo 
 
 ### Questão 2 *(Determinístico vs. Probabilístico)*
 
-Você precisa construir duas funções para seu fluxo de conteúdo: (1) renomear 800 arquivos de vídeo colocando a data de criação no início do nome; e (2) resumir os 3 melhores momentos falados dentro de cada vídeo. Qual é a arquitetura correta?
+Você está projetando um fluxo automatizado com duas etapas: (1) converter datas do padrão `AAAA-MM-DD` para `DD/MM/AAAA` e verificar se legendas passaram de 280 caracteres em 3.000 arquivos; (2) ler 400 e-mails da audiência para identificar frustração velada mesmo em textos irônicos. Qual arquitetura aplica corretamente os paradigmas determinístico e probabilístico?
 
-- **A)** Usar Generative AI (LLM) para as duas tarefas, pois IA moderna sempre supera código tradicional em tudo.
-- **B)** Usar programação tradicional para as duas tarefas, criando uma lista manual de palavras-chave para achar os melhores momentos.
-- **C)** Usar código tradicional (determinístico) para renomear os arquivos com precisão zero-erro, e um modelo de IA (probabilístico) para interpretar a fala e resumir os melhores momentos.
-- **D)** Usar IA Generativa para renomear os arquivos e código tradicional para resumir os vídeos.
+- **A)** Resolver a Etapa 1 com código tradicional determinístico (custo mínimo e precisão exata de 100%) e delegar a Etapa 2 a um modelo de IA probabilístico para avaliar nuances de linguagem.
+- **B)** Delegar ambas as etapas a um modelo de Generative AI, pois redes neurais profundas executam contagens exatas e formatação de strings com maior confiabilidade do que scripts fixos.
+- **C)** Resolver ambas as etapas com programação tradicional baseada em dicionários de palavras-chave, garantindo detecção 100% determinística de ironia, tom passivo e sarcasmo.
+- **D)** Usar um modelo de Machine Learning na Etapa 1 para generalizar variações de calendário em lote e aplicar regras fixas de pontuação na Etapa 2 para evitar erros probabilísticos.
 
 <details>
 <summary><strong>Ver gabarito e explicação</strong></summary>
 
-**Resposta correta: C**
+**Resposta correta: A**
 
-Perfeito! Renomear arquivos por data tem regra exata e não tolera erros criativos (código tradicional determinístico). Já compreender linguagem natural e julgar relevância narrativa exige Machine Learning / GenAI.
+Visão de engenharia certeira! Reformatar datas e contar caracteres seguem regras exatas e sem ambiguidade: código tradicional determinístico faz isso instantaneamente, de graça e com zero chance de erro criativo. Já interpretar ironia e frustração implícita não cabe em regras 'SE/ENTÃO' de palavras-chave — é o terreno ideal para a inferência probabilística de Machine Learning / Deep Learning. A principal armadilha de iniciantes é usar GenAI para tarefas matemáticas ou estruturais exatas.
 
 </details>
 
@@ -47,59 +47,59 @@ Perfeito! Renomear arquivos por data tem regra exata e não tolera erros criativ
 
 ### Questão 3 *(Pesos e Parâmetros (Weights & Parameters))*
 
-Quando lemos na documentação técnica que um modelo aberto possui '27B Parameters' (27 bilhões de parâmetros), o que são fisicamente esses parâmetros dentro do arquivo do modelo?
+Ao baixar localmente um modelo aberto descrito na documentação como 'Open-Weights 27B Parameters' (cerca de 54 GB em disco), o que está fisicamente armazenado dentro desse arquivo para que ele consiga redigir textos e códigos?
 
-- **A)** 27 bilhões de artigos da internet e livros em PDF salvos compactados dentro do arquivo.
-- **B)** 27 bilhões de regras 'SE / ENTÃO' escritas manualmente pelos engenheiros durante o projeto.
-- **C)** Os números internos ajustáveis da rede neural — principalmente Pesos (Weights) e Vieses matemáticos (Biases) — calibrados durante o treinamento.
-- **D)** A quantidade máxima de usuários que podem conversar com o modelo ao mesmo tempo.
-
-<details>
-<summary><strong>Ver gabarito e explicação</strong></summary>
-
-**Resposta correta: C**
-
-Isso mesmo! Um modelo treinado não guarda uma cópia em texto da internet; ele guarda bilhões de valores numéricos (Weights e Biases) que representam matematicamente os padrões aprendidos.
-
-</details>
-
----
-
-### Questão 4 *(Training vs. Inference)*
-
-Qual termo em inglês você encontrará na fatura e na documentação de uma API de IA para descrever o ato diário de enviar um Prompt a um modelo já treinado e receber uma resposta?
-
-- **A)** Backpropagation
-- **B)** Training
-- **C)** Overfitting
-- **D)** Inference
+- **A)** Um banco de dados compactado contendo 27 bilhões de parágrafos, artigos técnicos, livros e códigos-fonte indexados para consulta instantânea durante cada pergunta enviada.
+- **B)** Uma árvore lógica com 27 bilhões de instruções condicionais 'SE/ENTÃO' escritas e revisadas pelas equipes de engenharia linguística durante o projeto da arquitetura.
+- **C)** O histórico acumulado e filtrado das 27 bilhões de interações reais mais bem avaliadas pelos usuários desde o lançamento público da primeira versão comercial do sistema.
+- **D)** Matrizes com 27 bilhões de números decimais calibrados no treinamento — os Pesos (Weights) e Vieses matemáticos (Biases) que codificam padrões estatísticos.
 
 <details>
 <summary><strong>Ver gabarito e explicação</strong></summary>
 
 **Resposta correta: D**
 
-Na mosca! 'Inference' (Inferência) é o termo universal de mercado para a execução/uso de um modelo já treinado com pesos congelados para gerar previsões ou respostas.
+Isso mesmo! Um arquivo de modelo ('Open-Weights') não guarda textos da Wikipédia nem regras escritas à mão: ele guarda exclusivamente bilhões de parâmetros numéricos (Weights, que multiplicam a força dos sinais entre neurônios, e Biases, que ajustam o limiar base de ativação). A armadilha clássica é imaginar o modelo como um 'ZIP da internet' que pesquisa frases guardadas, quando na verdade ele sintetiza respostas atravessando essas matrizes matemáticas.
 
 </details>
 
 ---
 
-### Questão 5 *(Training vs. Inference)*
+### Questão 4 *(Training vs. Inference (Memória Congelada))*
 
-Você abre uma conversa com um LLM, explica o estilo do seu canal e ele passa a responder no seu estilo durante aquele chat. No dia seguinte, você abre uma conversa nova do zero e ele não lembra mais do seu estilo. Por que isso ocorre?
+Durante duas horas em um único chat, um roteirista corrige o estilo de um modelo generativo até ele acertar perfeitamente o tom do seu canal. Na manhã seguinte, ele abre uma conversa limpa do zero com o mesmo modelo e percebe que a IA voltou ao estilo padrão genérico. Qual é a razão técnica desse comportamento?
 
-- **A)** Porque conversar com o modelo realiza apenas Inference (os Weights continuam congelados); o que o guiava ontem era apenas o histórico temporário daquela conversa.
-- **B)** Porque o modelo sofreu Overfitting durante a madrugada e apagou os pesos antigos.
-- **C)** Porque a Loss Function bloqueia estilos pessoais em conversas novas.
-- **D)** Porque sistemas de Deep Learning são determinísticos e voltam sempre à mesma frase padrão.
+- **A)** O sistema aplicou uma penalidade automática da Loss Function durante a madrugada para reverter ajustes individuais que causariam Overfitting nos demais assinantes da plataforma.
+- **B)** A interação diária executa apenas Inference sobre Weights congelados; o estilo adaptado ontem dependia somente do histórico temporário enviado naquela sessão.
+- **C)** O algoritmo de Backpropagation descarta calibrações feitas por um único usuário quando o volume de exemplos não atinge o lote estatístico mínimo exigido pela rede neural.
+- **D)** Modelos probabilísticos reiniciam seus Parameters internos periodicamente a cada nova sessão para impedir que tendências estilísticas de um chat contaminem outros assuntos.
 
 <details>
 <summary><strong>Ver gabarito e explicação</strong></summary>
 
-**Resposta correta: A**
+**Resposta correta: B**
 
-Excelente! Durante o uso normal (Inference), os pesos permanentes (Weights) da rede neural NÃO são reescritos pelas suas mensagens.
+Distinção crucial! Conversar com um modelo pronto é realizar Inference (uso/execução), fase em que todos os bilhões de Weights permanecem 100% travados e inalterados. O modelo só parecia 'ter aprendido' ontem porque as correções estavam visíveis no histórico temporário daquele chat; ao abrir um chat limpo, os mesmos pesos congelados de sempre respondem sem nenhuma memória permanente da conversa anterior. Confundir adaptação em conversa (Inference) com alteração de pesos (Training) é um dos erros mais comuns do mercado.
+
+</details>
+
+---
+
+### Questão 5 *(Training vs. Inference (Operação e Custos))*
+
+Uma produtora vai conectar seu sistema de roteiros a um modelo comercial na nuvem, enviando 20.000 pedidos por mês e pagando centavos por lote processado. Na documentação técnica e na fatura do provedor, como é denominada essa operação diária e por que seu custo unitário é tão inferior ao de criar o modelo?
+
+- **A)** Chama-se Backpropagation; custa pouco porque reutiliza os ajustes de erro pré-calculados nas placas gráficas sem precisar percorrer novamente o Dataset original completo.
+- **B)** Chama-se Generalization; custa pouco porque converte os parâmetros ativos da rede neural em árvores de regras determinísticas leves antes de responder a cada requisição.
+- **C)** Chama-se Training Incremental; custa pouco porque recalibra somente a última camada superficial de Weights a cada prompt enviado em vez de atualizar a rede neural inteira.
+- **D)** Chama-se Inference; custa frações de centavo porque apenas passa a entrada pelos Weights já fixos (Forward Pass), sem executar ciclos iterativos de ajuste de erro.
+
+<details>
+<summary><strong>Ver gabarito e explicação</strong></summary>
+
+**Resposta correta: D**
+
+Na mosca! No vocabulário técnico e financeiro de APIs e nuvem, colocar um modelo treinado para trabalhar chama-se sempre Inference (ex.: Inference API, Inference Cost). Enquanto o Training exige milhares de GPUs rodando semanas para chutar, medir erro e girar pesos trilhões de vezes, a Inference faz apenas uma travessia direta (Forward Pass) pelos pesos já prontos e congelados. Cuidado com o distrator 'Training Incremental': chamadas normais de API jamais retreinam camadas do modelo.
 
 </details>
 
@@ -107,19 +107,19 @@ Excelente! Durante o uso normal (Inference), os pesos permanentes (Weights) da r
 
 ### Questão 6 *(Loss Function & Backpropagation)*
 
-Durante a fase pesada de Treinamento (Training), qual é o papel da Função de Perda (Loss Function)?
+Durante o Training de uma rede neural, o modelo recebe a frase incompleta 'O microfone captou muito ___' (cujo original no Dataset era 'ruído') e chuta inicialmente a palavra 'oceano'. Como a Loss Function e o Backpropagation atuam em sequência nesse exato instante?
 
-- **A)** Apagar arquivos inúteis do computador do usuário para economizar memória.
-- **B)** Medir matematicamente o tamanho do erro entre o chute atual da rede neural e a resposta esperada, guiando o ajuste dos pesos.
-- **C)** Cortar a conexão da API caso o usuário envie mensagens rápido demais.
-- **D)** Sortear respostas diferentes durante a inferência para deixar o texto mais criativo.
+- **A)** A Loss Function substitui imediatamente a palavra incorreta no arquivo de saída, e o Backpropagation desativa o neurônio defeituoso para impedir novos sorteios.
+- **B)** A Loss Function mede matematicamente a distância do erro entre 'oceano' e 'ruído', e o Backpropagation percorre a rede de trás para frente ajustando levemente os Weights culpados.
+- **C)** A Loss Function filtra e descarta frases ambíguas do Dataset de estudo, e o Backpropagation duplica camadas profundas para ampliar a memorização literal.
+- **D)** A Loss Function reduz a variação probabilística da inferência em tempo real, e o Backpropagation grava a sentença corrigida em uma tabela determinística fixa.
 
 <details>
 <summary><strong>Ver gabarito e explicação</strong></summary>
 
 **Resposta correta: B**
 
-Correto! A Loss Function é o 'termômetro do erro': quanto menor a Loss (sem cair em decoreba/overfitting), mais calibrados estão os pesos da rede.
+Domínio mecânico impecável! A dupla central do aprendizado funciona em dois passos: primeiro, a Loss Function (Função de Perda) atua como o termômetro matemático que calcula o tamanho exato do tombo entre o chute atual ('oceano') e o alvo esperado ('ruído'). Em seguida, o Backpropagation (Retropropagação) leva esse sinal de erro da saída de volta às camadas anteriores, girando milimetricamente os Weights e Biases culpados para que, na próxima vez, a probabilidade de 'ruído' suba e a de 'oceano' caia.
 
 </details>
 
@@ -127,79 +127,79 @@ Correto! A Loss Function é o 'termômetro do erro': quanto menor a Loss (sem ca
 
 ### Questão 7 *(Overfitting vs. Generalization)*
 
-Um criador tentou personalizar um modelo com apenas 5 roteiros antigos quase idênticos, treinando por horas em cima deles. Depois disso, qualquer tema novo que ele pede — até culinária ou finanças — o modelo responde copiando frases inteiras daqueles 5 roteiros sem fazer sentido. Como o mercado chama esse problema?
+Uma equipe ajustou um modelo com apenas 12 newsletters antigas muito parecidas, repetindo o treinamento até a Loss cair quase a zero nesses textos. Ao testar o modelo em pautas inéditas, ele passou a repetir bordões e parágrafos inteiros das 12 edições originais fora de contexto. Qual diagnóstico descreve essa falha?
 
-- **A)** Generalization (Generalização)
-- **B)** Inference Caching (Cache de Inferência)
-- **C)** Overfitting (Sobreajuste)
-- **D)** Discriminative Classification (Classificação Discriminativa)
+- **A)** O modelo atingiu alta Generalization nos exemplos iniciais fornecidos, mas precisa de mais rodadas de treino no mesmo Dataset para estabilizar os Biases matemáticos.
+- **B)** O modelo sofreu Data Bias severo na coleta, defeito corrigido aumentando o total de Parameters da rede neural para acomodar integralmente o vocabulário dos 12 textos.
+- **C)** O modelo sofreu Overfitting: memorizou literalmente as amostras restritas de treino em vez de extrair padrões transferíveis para casos inéditos (Generalization).
+- **D)** O modelo travou em modo determinístico porque a Loss próxima de zero desativa a amostragem probabilística, exigindo reiniciar a Inference limpa em outro servidor.
 
 <details>
 <summary><strong>Ver gabarito e explicação</strong></summary>
 
 **Resposta correta: C**
 
-Exatamente! Overfitting (Sobreajuste) acontece quando o modelo 'decora' os exemplos exatos de treino em vez de aprender padrões gerais capazes de funcionar em casos novos (Generalization).
+Diagnóstico preciso! Zerou a Loss nos dados de estudo, mas fracassou nos casos inéditos? Isso é a assinatura clássica do Overfitting (Sobreajuste): com poucos exemplos repetidos à exaustão, a rede 'decorou o simulado' em vez de aprender a estrutura subjacente. Repare na armadilha perigosa da letra A: treinar por MAIS rodadas no mesmo conjunto pequeno só agravaria a decoreba! O verdadeiro sucesso em Machine Learning mede-se pela Generalization (desempenho em entradas nunca vistas no treino).
 
 </details>
 
 ---
 
-### Questão 8 *(Duplo sentido de Bias)*
+### Questão 8 *(Duplo sentido de Bias (Matemático vs. Dados))*
 
-Em textos técnicos de IA em inglês, a palavra 'Bias' aparece com dois significados distintos dependendo do contexto. Quais são eles?
+Em uma reunião técnica, a engenheira diz: 'Cada camada linear soma um vetor de Bias após multiplicar as entradas pelos Weights.' Minutos depois, a editora alerta: 'Nosso avaliador automático de currículos apresenta forte Bias contra candidatos autodidatas.' Qual é a interpretação técnica correta dos dois usos de 'Bias'?
 
-- **A)** (1) Velocidade da placa de vídeo e (2) preço por milhão de palavras.
-- **B)** (1) O número de ajuste/limiar interno somado no neurônio matemático e (2) uma distorção ou tendência injusta herdada dos dados de treinamento.
-- **C)** (1) Um tipo de banco de dados e (2) um comando de terminal CLI.
-- **D)** (1) Código determinístico e (2) geração de vídeo.
+- **A)** A engenheira refere-se ao ajuste numérico interno que desloca o limiar do neurônio; a editora refere-se à distorção sistemática herdada de padrões tendenciosos no Dataset.
+- **B)** Ambas descrevem exatamente o mesmo defeito estatístico, pois zerar o vetor numérico de Bias nas camadas da rede elimina automaticamente preconceitos sociais nas decisões do modelo.
+- **C)** A engenheira refere-se à margem residual calculada pela Loss Function no treinamento; a editora refere-se à variação criativa gerada pelo sorteio probabilístico durante a Inference.
+- **D)** A engenheira refere-se a uma trava manual da IA Simbólica para conter saídas extremas; a editora refere-se ao Overfitting causado pelo excesso de parâmetros na arquitetura escolhida.
+
+<details>
+<summary><strong>Ver gabarito e explicação</strong></summary>
+
+**Resposta correta: A**
+
+Excelente leitura bilíngue! Em inglês técnico de IA, 'Bias' tem dois significados independentes que jamais devem ser confundidos: (1) Mathematical Bias (em 'Weights & Biases') é um parâmetro numérico legítimo e indispensável dentro da equação de cada neurônio (o ponto de partida/limiar de ativação); (2) Data / Algorithmic Bias é o viés social, histórico ou amostral presente nos dados de treinamento que faz o modelo reproduzir injustiças. A armadilha da letra B é fatal: apagar o Bias matemático estragaria a capacidade de cálculo da rede sem corrigir um Dataset enviesado!
+
+</details>
+
+---
+
+### Questão 9 *(Natureza Probabilística da IA Generativa)*
+
+Um produtor envia exatamente o mesmo Prompt duas vezes seguidas a um modelo de Generative AI pedindo uma introdução de vídeo sobre café especial e recebe dois parágrafos bem escritos, porém com metáforas e estruturas diferentes. Por que um mesmo modelo com Weights congelados produz saídas distintas?
+
+- **A)** Porque a rede neural executa um microciclo contínuo de Backpropagation ao final da primeira resposta, alterando levemente os Weights para evitar repetição na chamada seguinte.
+- **B)** Porque modelos generativos calculam uma distribuição de probabilidades para as continuações plausíveis e realizam amostragem (Sampling) entre os caminhos candidatos.
+- **C)** Porque servidores comerciais de Inference alternam automaticamente entre modelos Discriminativos e Generativos a cada requisição para distribuir a carga de processamento.
+- **D)** Porque sistemas não-determinísticos descartam a influência dos Weights treinados diante de prompts idênticos, recorrendo a mutações aleatórias livres de base estatística.
 
 <details>
 <summary><strong>Ver gabarito e explicação</strong></summary>
 
 **Resposta correta: B**
 
-Muito bem! Em 'Weights & Biases', Bias é o parâmetro numérico de deslocamento do neurônio; já em 'Data Bias / Algorithmic Bias', refere-se a tendências e preconceitos presentes nos dados.
+Gabaritou o coração da GenAI! Os Weights estão congelados (não há Backpropagation na inferência, como tenta enganar a letra A), mas o que a rede calcula a cada passo não é uma resposta única travada, e sim um cardápio de probabilidades para as continuações plausíveis. Ao aplicar amostragem (Sampling — sorteio guiado pelas probabilidades), o modelo pode seguir trilhas criativas diferentes mantendo total coerência estatística, sem cair no caos aleatório sugerido pela letra D.
 
 </details>
 
 ---
 
-### Questão 9 *(Discriminative vs. Generative AI)*
+### Questão 10 *(Discriminative vs. Generative AI (Orquestração))*
 
-Qual das alternativas abaixo descreve um sistema de IA Discriminativa / Preditiva (e NÃO de IA Generativa)?
+Uma operação de mídia processa 50.000 comentários diários em duas fases: a Fase 1 atribui a cada comentário um rótulo (`Dúvida Técnica`, `Elogio` ou `Spam`) e uma chance de conversão de `0%` a `100%`; a Fase 2 pega as dúvidas mais frequentes e redige um roteiro inédito de FAQ com locução sintetizada em áudio. Como as famílias de IA estão orquestradas aqui?
 
-- **A)** Um modelo que cria uma música instrumental inédita de 2 minutos para fundo de podcast.
-- **B)** Um modelo que escreve 10 ideias de newsletter a partir de um tópico.
-- **C)** Um modelo que analisa o áudio e a imagem de 10.000 vídeos enviados por usuários e apenas rotula se cada vídeo 'Viola Diretrizes' ou 'Está Aprovado'.
-- **D)** Um modelo que transforma um esboço rabiscado no papel em uma fotografia realista.
-
-<details>
-<summary><strong>Ver gabarito e explicação</strong></summary>
-
-**Resposta correta: C**
-
-Certeiro! Rotular/classificar entradas existentes em categorias ('Viola' vs. 'Aprovado') sem sintetizar uma obra nova é o papel clássico da Discriminative / Predictive AI.
-
-</details>
-
----
-
-### Questão 10 *(Natureza Probabilística)*
-
-Por que enviar exatamente o mesmo Prompt duas vezes para um modelo de Generative AI costuma produzir textos com palavras e estruturas ligeiramente diferentes?
-
-- **A)** Porque o modelo refaz todo o Training de bilhões de dólares entre uma pergunta e outra.
-- **B)** Porque há um defeito no computador; modelos de IA deveriam ser 100% determinísticos como uma calculadora.
-- **C)** Porque modelos generativos são probabilísticos: eles calculam probabilidades para as próximas partes da resposta e realizam uma amostragem (sorteio guiado) entre caminhos plausíveis.
-- **D)** Porque a cada pergunta o modelo troca de idioma interno aleatoriamente.
+- **A)** A Fase 1 utiliza Generative AI por produzir porcentagens inéditas para cada comentário, enquanto a Fase 2 utiliza Discriminative AI por resumir dúvidas já existentes da audiência.
+- **B)** Ambas as fases são exemplos estritos de Discriminative AI, pois o pipeline parte da triagem de comentários reais enviados por humanos em vez de inventar pautas sem dados prévios.
+- **C)** A Fase 1 opera como IA Simbólica determinística por restringir a saída a três rótulos fechados, enquanto a Fase 2 opera como Machine Learning preditivo ao converter texto em áudio.
+- **D)** A Fase 1 executa tarefas de Discriminative / Predictive AI (classificação e estimativa numérica), enquanto a Fase 2 executa Generative AI ao sintetizar texto autoral e ondas sonoras novas.
 
 <details>
 <summary><strong>Ver gabarito e explicação</strong></summary>
 
-**Resposta correta: C**
+**Resposta correta: D**
 
-Gabaritou a essência da GenAI! Modelos generativos modelam distribuições de probabilidade e amostram as continuações plausíveis, o que permite variedade criativa mantendo coerência.
+Fechou com visão completa de arquitetura! Na Fase 1 temos o papel clássico do 'Juiz' (Discriminative / Predictive AI): receber entradas existentes e devolver rótulos de categoria ou probabilidades numéricas em altíssima escala e baixo custo. Na Fase 2 entra o 'Criador' (Generative AI / GenAI): sintetizar artefatos novos (um roteiro estruturado inédito e áudio de voz sintetizada). Repare na pegadinha da letra A: prever um número inédito (`87% de chance`) não torna o modelo Generativo — continua sendo predição/regressão!
 
 </details>
 

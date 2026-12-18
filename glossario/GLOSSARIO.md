@@ -5,8 +5,16 @@
 ## **Artificial Intelligence (AI)** — *Inteligência Artificial (IA)*
 - **Pronúncia aproximada:** `ar-ti-fí-xol in-té-li-djenss / êi-ái` | **Módulo:** 1
 - **Em uma frase:** Campo amplo da ciência da computação dedicado a criar sistemas capazes de realizar tarefas que antes exigiam inteligência humana.
-- **Detalhe de mercado:** É o 'guarda-chuva maior'. Inclui desde sistemas antigos baseados em regras fixas (como o xadrez dos anos 90) até os modernos modelos generativos. Em documentações e produtos internacionais, a sigla AI aparece em praticamente todos os nomes de ferramentas e SDKs.
+- **Detalhe de mercado:** É o 'guarda-chuva maior'. Inclui desde sistemas antigos baseados em regras fixas (como o xadrez dos anos 90) até os modernos modelos generativos. Em documentações, ferramentas e bibliotecas de programação internacionais, a sigla AI aparece em praticamente todos os nomes de produtos.
 - **Exemplo prático:** Um filtro antigo de corretor ortográfico por regras e um gerador moderno de roteiros de vídeo são ambos sistemas de AI, embora usem tecnologias internas completamente diferentes.
+
+---
+
+## **Symbolic AI / Rule-Based System** — *IA Simbólica / Sistema Baseado em Regras*
+- **Pronúncia aproximada:** `sim-bó-lik êi-ái / rúl-bêisd sís-tem` | **Módulo:** 1
+- **Em uma frase:** Abordagem clássica da IA em que especialistas humanos escrevem manualmente regras lógicas explícitas ('SE acontecer X, ENTÃO faça Y'), sem que a máquina aprenda com dados.
+- **Detalhe de mercado:** Dominou as primeiras décadas da Inteligência Artificial (como o supercomputador Deep Blue da IBM no xadrez em 1997). Pertence ao guarda-chuva de AI, mas NÃO é Machine Learning! É excelente e 100% previsível para problemas com regras fechadas (impostos, fluxos fixos), porém falha quando a tarefa envolve nuances humanas difíceis de listar em regras, como reconhecer sotaques ou ironia.
+- **Exemplo prático:** Uma regra fixa no editor que corta qualquer trecho de áudio abaixo de -40 dB por mais de 1,5 segundo opera pela lógica determinística de um Rule-Based System, não por Machine Learning.
 
 ---
 
@@ -53,7 +61,7 @@
 ## **Parameters** — *Parâmetros do Modelo*
 - **Pronúncia aproximada:** `pa-rá-me-ters` | **Módulo:** 1
 - **Em uma frase:** Quantidade total de valores ajustáveis (pesos e vieses) dentro de uma rede neural que armazenam o que o modelo aprendeu.
-- **Detalhe de mercado:** Em nomes de modelos como 'Llama 3 8B' ou 'Gemma 27B', o 'B' significa Billions of Parameters (bilhões de parâmetros). Em geral, mais parâmetros permitem guardar nuances mais sutis, mas exigem mais memória (VRAM) e custam mais caro para rodar.
+- **Detalhe de mercado:** Em nomes de modelos como 'Llama 3 8B' ou 'Gemma 27B', o 'B' significa Billions of Parameters (bilhões de parâmetros). Em geral, mais parâmetros permitem guardar nuances mais sutis, mas exigem mais memória de vídeo na placa gráfica e custam mais caro para rodar.
 - **Exemplo prático:** Um modelo compacto de 8B Parameters é ótimo e rápido para classificar comentários, enquanto um modelo gigante brilha em roteiros complexos e raciocínio profundo.
 
 ---
@@ -61,7 +69,7 @@
 ## **Training** — *Treinamento do Modelo*
 - **Pronúncia aproximada:** `trêi-nin` | **Módulo:** 1
 - **Em uma frase:** Fase pesada e cara em que a rede neural processa bilhões de exemplos, erra, mede o erro e ajusta seus pesos repetidamente até aprender.
-- **Detalhe de mercado:** Durante o Training, o modelo está 'estudando para a prova'. Exige milhares de placas de vídeo (GPUs/TPUs) rodando por semanas ou meses. Depois que termina, os pesos são congelados.
+- **Detalhe de mercado:** Durante o Training, o modelo está 'estudando para a prova'. Exige milhares de placas gráficas especializadas (chips como GPUs) rodando por semanas ou meses. Depois que termina, os pesos são congelados.
 - **Exemplo prático:** Quando você conversa com um LLM no dia a dia, ele NÃO está em fase de Training — ele não altera os próprios pesos com a sua conversa naquele instante.
 
 ---
@@ -82,11 +90,27 @@
 
 ---
 
+## **Backpropagation** — *Retropropagação do Erro*
+- **Pronúncia aproximada:** `bék-pro-pa-guêi-xon` | **Módulo:** 1
+- **Em uma frase:** Algoritmo central do treinamento que leva o erro medido pela Loss Function de trás para frente na rede neural, ajustando levemente cada peso culpado pelo erro.
+- **Detalhe de mercado:** Imagine a rede neural como uma mesa de som com bilhões de botões (Weights): depois que a rede faz um chute e a Loss Function calcula o tamanho do erro, o Backpropagation descobre qual botão contribuiu para o deslize e gira cada um milimetricamente na direção certa. Importante: o Backpropagation só roda durante o Training — na Inference diária ele está desligado e os pesos ficam congelados.
+- **Exemplo prático:** Se durante o treinamento o modelo completou 'roteiro de ___' com 'cimento' em vez de 'vídeo', é o Backpropagation que volta pelas camadas diminuindo o peso de 'cimento' e reforçando 'vídeo'.
+
+---
+
 ## **Overfitting** — *Sobreajuste (Decorar em vez de Aprender)*
 - **Pronúncia aproximada:** `ôu-ver-fí-tin` | **Módulo:** 1
 - **Em uma frase:** Defeito de aprendizado em que o modelo decora os exemplos exatos do treinamento, mas falha miseravelmente diante de situações novas.
 - **Detalhe de mercado:** É igual ao aluno que decora as respostas do simulado sem entender a matéria: tira 10 no simulado repetido, mas zera na prova com números diferentes. O objetivo real do ML é a Generalization (generalização).
-- **Exemplo prático:** Se você fizer um ajuste fino com apenas 10 textos seus mal variados, o modelo sofre Overfitting e passa a repetir exatamente as mesmas frases em todo post.
+- **Exemplo prático:** Se você treinar uma personalização com apenas 10 textos seus muito parecidos, o modelo sofre Overfitting e passa a repetir exatamente as mesmas frases em todo post.
+
+---
+
+## **Generalization** — *Generalização*
+- **Pronúncia aproximada:** `dje-ne-ra-lai-zêi-xon` | **Módulo:** 1
+- **Em uma frase:** Capacidade real de um modelo aplicar os padrões aprendidos no treinamento para acertar, classificar ou criar com qualidade diante de dados inéditos que nunca viu antes.
+- **Detalhe de mercado:** É o grande troféu de todo Machine Learning e o oposto direto do Overfitting (decoreba). Para testar se houve Generalization verdadeira, os engenheiros sempre separam exemplos novos que ficaram escondidos fora do treino: se o modelo vai bem neles, ele realmente aprendeu a lógica por trás dos dados em vez de apenas memorizar frases.
+- **Exemplo prático:** Um modelo que estudou milhares de roteiros variados e consegue estruturar um ótimo vídeo sobre um hobby inédito demonstra alta Generalization.
 
 ---
 

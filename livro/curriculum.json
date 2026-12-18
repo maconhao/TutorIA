@@ -8,7 +8,7 @@
       "title": "A Base Sólida: O que é IA e Como Máquinas Aprendem",
       "englishSubtitle": "AI, Machine Learning, Deep Learning & Generative AI",
       "status": "available",
-      "estimatedMinutes": 45,
+      "estimatedMinutes": 60,
       "summary": "Construa o modelo mental verdadeiro sobre Inteligência Artificial: entenda a diferença entre código tradicional e aprendizado estatístico, como redes neurais ajustam pesos no treinamento e geram respostas na inferência.",
       "chapters": [
         {
@@ -42,9 +42,9 @@
         {
           "id": "05-laboratorio-modulo-01",
           "number": "Lab 1",
-          "title": "Laboratório Prático: Diagnosticando Problemas Reais de Conteúdo e IA",
+          "title": "Laboratório Prático: Pesos Congelados, Inferência Probabilística e Arquitetura de IA",
           "file": "laboratorios/modulo-01-lab.md",
-          "minutes": 12,
+          "minutes": 15,
           "isLab": true
         }
       ],
