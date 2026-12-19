@@ -319,7 +319,7 @@ function build() {
     start_url: "./index.html",
     scope: "./",
     display: "standalone",
-    orientation: "portrait-primary",
+    orientation: "any",
     background_color: "#0b1120",
     theme_color: "#0b1120",
     icons: [
@@ -350,7 +350,7 @@ function build() {
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=3",
+  "./manifest.json?v=4",
   "./assets/style.css?v=${buildId}",
   "./assets/app.js?v=${buildId}",
   "./assets/course-data.js?v=${buildId}",
